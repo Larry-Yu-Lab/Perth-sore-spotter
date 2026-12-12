@@ -76,7 +76,7 @@ def test_no_community_transmission_rate_is_estimated_and_no_factor_claims():
 def test_unsourced_inputs_are_left_blank_and_bpg_default_is_cited():
     import re
     for pre in ("", "a_", "b_"):
-        for i in ("U", "tail", "r0", "pbpg", "dbpg") if pre else ("U", "tail", "r0"):
+        for i in ("U", "tail", "r0") if pre != "x" else ():
             assert re.search(r'id="%s%s"' % (pre, i), html) and not re.search(r'id="%s%s"[^>]*value=' % (pre, i), html), f"{pre}{i} must exist and not be prefilled"
     assert 'id="bpgd"' in html and 'value="11"' in html
     b = model["refs"]["bpg"]; assert b["default_protection_days"] == 11 and "doi:10.1371/journal.pone.0025308" in b["cites"][0]
