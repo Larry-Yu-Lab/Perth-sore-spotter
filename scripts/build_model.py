@@ -119,3 +119,50 @@ out = {"data_signal": {"weeks": T, "pooled_positivity": round(float(pm), 4), "ac
            "note": "Assumptions, not from the data: untreated infectious days, days still infectious after treatment, waning of immunity, R0. Treatment delay and share treated ARE from the data."}}}
 (ROOT / "docs" / "model.json").write_text(json.dumps(out, separators=(",", ":")))
 print(json.dumps({k: out[k] for k in ("data_signal", "validation")}, indent=1)); print(era); print(scen); print([ (t["R0_lab"], t["R_eff_poct"], t["lab"][-1], t["poct"][-1]) for t in traj])
+
+# ---------- Q1: how likely is a positive point-of-care result to be a true positive, by community ----------
+ref = con.execute("""select coalesce(t.result_2_if_repeat, t.result_1) r, t.lab_culture_result l, count(*) from gas_tests t
+    where t.test_type='PoCT' and t.lab_culture_result is not null
+      and coalesce(t.result_2_if_repeat, t.result_1) in ('Strep A detected','Strep A not detected') group by 1,2""").fetchall()
+cm = {(r, l): c for r, l, c in ref}
+TP, FN = cm.get(("Strep A detected", "Strep A detected"), 0), cm.get(("Strep A not detected", "Strep A detected"), 0)
+FP, TN = cm.get(("Strep A detected", "Strep A not detected"), 0), cm.get(("Strep A not detected", "Strep A not detected"), 0)
+def wil(xx, nn, z=1.96):
+    p = xx / nn; d = 1 + z * z / nn; c = (p + z * z / (2 * nn)) / d; h = z * math.sqrt(p * (1 - p) / nn + z * z / (4 * nn * nn)) / d
+    return p, max(0, c - h), min(1, c + h)
+se, se_lo, se_hi = wil(TP, TP + FN); sp, sp_lo, sp_hi = wil(TN, TN + FP)
+def ppv_npv(app, se_, sp_):
+    prev = min(1, max(0, (app + sp_ - 1) / (se_ + sp_ - 1)))
+    num = se_ * prev; den = num + (1 - sp_) * (1 - prev)
+    num2 = sp_ * (1 - prev); den2 = num2 + (1 - se_) * prev
+    return (num / den if den else None), (num2 / den2 if den2 else None), prev
+pc = con.execute("""select c.community_id, count(*) n, sum(pos) x from t join communities c using (community_id)
+                    where t.test_type='PoCT' and pos is not null group by 1 order by 1""").fetchall()
+ppv = {}
+for cid, nn, xx in pc:
+    if nn < 5: continue
+    p, plo, phi = wil(int(xx), int(nn)); vals = []
+    for a in (plo, p, phi):
+        for s1 in (se_lo, se, se_hi):
+            for s2 in (sp_lo, sp, sp_hi):
+                vals.append(ppv_npv(a, s1, s2))
+    pv = [v[0] for v in vals if v[0] is not None]; nv = [v[1] for v in vals if v[1] is not None]
+    mid = ppv_npv(p, se, sp)
+    ppv[cid] = {"n": int(nn), "positivity": round(p, 3), "ppv": round(mid[0], 3), "ppv_range": [round(min(pv), 3), round(max(pv), 3)],
+                "npv": round(mid[1], 3), "npv_range": [round(min(nv), 3), round(max(nv), 3)]}
+out["ppv"] = {"sensitivity": [round(se, 3), round(se_lo, 3), round(se_hi, 3)], "specificity": [round(sp, 3), round(sp_lo, 3), round(sp_hi, 3)],
+              "n_reference_samples": TP + FN + FP + TN, "by_community": ppv,
+              "method": "Rogan-Gladen correction of observed positivity with sensitivity and specificity against lab culture (itself imperfect), then Bayes' rule. Range = 95% intervals of all three inputs combined. A property of the test and the group tested, not a diagnosis of any person."}
+# ---------- Q3: parameter presets with sources actually read ----------
+out["refs"] = {
+ "skin_sores_nt": {"label": "Skin sores (impetigo), remote Northern Territory Aboriginal communities", "infectious_days": [12.19, 19.97], "infectious_days_ci": [10.23, 24.56],
+   "R0": [1.10, 1.60], "R0_by_dataset": {"PHN (children under 5)": [1.60, 1.56, 1.65], "HH (general population)": [1.10, 1.09, 1.11], "RC": [1.42, 1.34, 1.51]},
+   "immunity": "SIS model: no period of immunity assumed (recovered people become susceptible again)",
+   "caveat": "Infectious period here includes the effect of routine treatment, so it is shorter than the natural period. Estimated from three datasets of impetigo, driven mainly by GAS in these settings.",
+   "cite": "Lydeamore MJ et al. PLoS Comput Biol 2020;16(10):e1007838, doi:10.1371/journal.pcbi.1007838 (Table 2; Discussion)"},
+ "gas_general": {"label": "GAS and ARF SIS model (setting not checked by us)", "recovery_per_day_treated": [0.1, 1.0], "treatment_efficacy": [0.8, 1.0],
+   "cite": "Yokchoo K, Patanarapeelert K, Patanarapeelert N. Theor Biol Med Model 2019;16:14, doi:10.1186/s12976-019-0110-8 (Table 1)",
+   "caveat": "Ranges for treated recovery in a general GAS model, not an Australian community estimate."},
+ "not_found": "We found no published estimate for sore-throat (pharyngitis) infectious period or waning immunity specific to remote Australian communities; enter your own and treat results as illustration."}
+(ROOT / "docs" / "model.json").write_text(json.dumps(out, separators=(",", ":")))
+print("ppv communities:", len(ppv), "sens/spec", out["ppv"]["sensitivity"], out["ppv"]["specificity"]); print(list(ppv.items())[:2])

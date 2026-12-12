@@ -59,3 +59,16 @@ def test_no_fitted_transmission_rate_is_claimed():
 def test_whatif_uses_data_for_treatment_and_flags_assumptions():
     w = model["whatif"]; assert w["era"]["lab"]["mean_days_to_treatment"] > w["era"]["poct"]["mean_days_to_treatment"]
     assert "Assumptions, not from the data" in w["assumptions"]["note"]
+
+def test_ppv_is_bounded_hidden_when_small_and_not_a_diagnosis():
+    pv = model["ppv"]
+    for cid, r in pv["by_community"].items():
+        assert r["n"] >= K and 0 <= r["ppv_range"][0] <= r["ppv"] <= r["ppv_range"][1] <= 1
+    assert "not a diagnosis" in pv["method"]
+    assert "It is not a diagnosis of anyone" in html
+def test_parameter_sources_are_cited_and_gaps_admitted():
+    r = model["refs"]; assert "doi:10.1371/journal.pcbi.1007838" in r["skin_sores_nt"]["cite"]
+    assert r["skin_sores_nt"]["R0"] == [1.10, 1.60] and 12 < r["skin_sores_nt"]["infectious_days"][0] < 13
+    assert "no published estimate" in r["not_found"]
+def test_no_community_transmission_rate_is_estimated_from_the_data():
+    assert "we do not estimate a transmission rate for a community from this data" in html

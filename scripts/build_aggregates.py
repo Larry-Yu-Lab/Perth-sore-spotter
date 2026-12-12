@@ -51,13 +51,13 @@ def grp(keys):
     return out
 cols = ["n_tests", "n_valid", "n_pos", "positivity", "ci", "n_unresolved", "med_days_to_treatment", "med_tat_hours"]
 regions = {r[0]: r[1] for r in con.execute("select region_id, health_region from regions").fetchall()}
-comms = con.execute("""select community_id, community_name, region_id, remoteness, in_gas_trial, poct_start_date from communities
+comms = con.execute("""select community_id, community_name, region_id, remoteness, in_gas_trial, poct_start_date, population from communities
                        order by community_name""").fetchall()
 agg = {
   "meta": {"k": K, "cols": cols, "generated": dt.date.today().isoformat(),
            "note": "Synthetic data (Hack for Hearts dataset, Interfuze, CC BY-NC 4.0). Cells with fewer than %d valid tests are hidden." % K},
   "regions": regions,
-  "communities": [{"id": c[0], "name": c[1], "region": c[2], "remoteness": c[3], "program": c[4], "poct_start": str(c[5]) if c[5] else None} for c in comms],
+  "communities": [{"id": c[0], "name": c[1], "region": c[2], "remoteness": c[3], "program": c[4], "poct_start": str(c[5]) if c[5] else None, "population": int(c[6])} for c in comms],
   "region_month_method": grp(["region_id", "month", "test_type"]),
   "community_quarter_method": grp(["community_id", "quarter", "test_type"]),
   "overall_method": grp(["test_type"]),
