@@ -70,5 +70,17 @@ def test_parameter_sources_are_cited_and_gaps_admitted():
     r = model["refs"]; assert "doi:10.1371/journal.pcbi.1007838" in r["skin_sores_nt"]["cite"]
     assert r["skin_sores_nt"]["R0"] == [1.10, 1.60] and 12 < r["skin_sores_nt"]["infectious_days"][0] < 13
     assert "no published estimate" in r["not_found"]
-def test_no_community_transmission_rate_is_estimated_from_the_data():
-    assert "we do not estimate a transmission rate for a community from this data" in html
+def test_no_community_transmission_rate_is_estimated_and_no_factor_claims():
+    assert "we make no claim about which factors apply anywhere" in html
+    assert "do not report a fitted transmission rate" in html
+def test_unsourced_inputs_are_left_blank_and_bpg_default_is_cited():
+    assert 'id="U" class="inp" type="number"' in html and 'id="tail" class="inp" type="number"' in html
+    import re
+    for i in ("U", "tail", "r0", "ra", "rb"): assert not re.search(r'id="%s"[^>]*value=' % i, html), f"{i} must not be prefilled"
+    assert 'id="bpgd"' in html and 'value="11"' in html
+    b = model["refs"]["bpg"]; assert b["default_protection_days"] == 11 and "doi:10.1371/journal.pone.0025308" in b["cites"][0]
+def test_second_test_math_matches_bayes():
+    se, sp = model["ppv"]["sensitivity"][0], model["ppv"]["specificity"][0]
+    r = model["ppv"]["by_community"]["C001"]; pi = (r["x"]/r["n"] + sp - 1)/(se + sp - 1)
+    ppv1 = se*pi/(se*pi + (1-sp)*(1-pi)); ppv2 = se*se*pi/(se*se*pi + (1-sp)**2*(1-pi))
+    assert abs(ppv1 - r["ppv"]) < 0.002 and ppv2 > ppv1

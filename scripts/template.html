@@ -5,7 +5,7 @@
 :root{--bg:#f6f7f5;--card:#fff;--ink:#16221f;--mute:#566561;--line:#d3dcd8;--a:#0f5c4d;--b:#b45309;--warn:#fff3d6}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1815;--card:#17241f;--ink:#e8f1ee;--mute:#9bb0aa;--line:#2c3f39;--a:#4fc2a8;--b:#f0b04a;--warn:#33270f}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
-main{max-width:980px;margin:0 auto;padding:16px}h1{font-size:24px;margin:0}h2{font-size:18px;margin:0 0 6px}h3{font-size:16px;margin:16px 0 4px}
+main{max-width:980px;margin:0 auto;padding:16px}h1{font-size:24px;margin:0}h2{font-size:18px;margin:0 0 6px}h3{font-size:16px;margin:16px 0 4px}.inp{font:inherit;padding:8px;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.inp.need{outline:3px solid #b45309;background:var(--warn)}label small{display:block}
 .sub{color:var(--mute);margin:2px 0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.big{font-size:28px;font-weight:700}
 .note{background:var(--warn);border-left:5px solid var(--b);padding:8px 12px;border-radius:8px;font-size:14px}
@@ -37,12 +37,22 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px 8px;b
  <div id="mchart"></div><small>Simple SIRS community of 1,000 people, three years. Lines: share infectious over time with lab-era treatment timing (orange) and point-of-care-era timing (green), same transmission settings. Illustration of a mechanism, not a forecast for any real place.</small></div>
 <div class="card" id="ask"><h2>Ask the model</h2>
  <label>Community <select id="qc"></select></label>
- <h3>1. If a point-of-care test is positive, how likely is it a true positive here?</h3><div id="q1"></div>
- <h3>2. Try a transmission rate and see what it means</h3>
- <div class="grid"><label>Reproduction number R0 (your value)<br><input id="r0" type="number" min="0.1" max="6" step="0.05" value="1.4" style="font:inherit;padding:8px;width:100%"></label>
- <label>Infection lasts (days)<br><select id="inf"><option value="12.19">12.2 days (skin sores, NT children under 5)</option><option value="19.97" selected>20 days (skin sores, NT general population)</option><option value="custom">I will enter it</option></select><input id="infc" type="number" min="1" max="60" value="14" style="display:none;font:inherit;padding:8px;width:100%;margin-top:6px"></label>
- <label>Immunity after recovery<br><select id="wan"><option value="0" selected>None: back to susceptible (as in the NT skin-sore model)</option><option value="90">Wanes over about 3 months</option><option value="365">Wanes over about a year</option></select></label></div>
- <div id="q2"></div><div id="q2c"></div>
+ <h3>1. If a point-of-care test is positive, how likely is it a true positive? And after a second test?</h3>
+ <label>Starting frequency taken from <select id="qsrc"><option value="community">this community's tests</option><option value="region">this community's whole region's tests</option></select></label>
+ <div id="q1"></div>
+ <h3>2. Model a transmission rate, and compare scenarios</h3>
+ <p class="mute" style="margin:0 0 8px">Boxes outlined in orange are empty because we found no published value to prefill. Fill them to run the model. Boxes with a value show where it comes from.</p>
+ <div class="grid">
+ <label>R0, baseline (your value)<br><input id="r0" class="inp" type="number" min="0.1" max="6" step="0.05"><small>Published skin-sore range for remote NT communities: 1.1 to 1.6 (see sources). No single default.</small></label>
+ <label>Average infectious period if untreated (days)<br><input id="U" class="inp" type="number" min="1" max="120" step="0.5"><small>No published untreated value found: please enter.</small></label>
+ <label>Days still infectious after the BPG injection<br><input id="tail" class="inp" type="number" min="0" max="30" step="0.5"><small>No published value found: please enter.</small></label>
+ <label>Days BPG stays in the system (protected after treatment)<br><input id="bpgd" class="inp" type="number" min="1" max="60" value="11"><small>Default 11 days: mean serum level below 0.02 ug/mL by day 11 (Broderick 2011). See sources.</small></label>
+ <label>Share of positives given a BPG injection<br><input id="pbpg" class="inp" type="number" min="0" max="1" step="0.01"><small id="pbpgs">From this dataset.</small></label>
+ <label>Average days from visit to BPG<br><input id="dbpg" class="inp" type="number" min="0" max="30" step="0.1"><small id="dbpgs">From this dataset.</small></label>
+ <label>Treatment pattern taken from<br><select id="era"><option value="poct">point-of-care period</option><option value="lab">lab-culture period</option></select></label>
+ <label>Scenario A: R0 after an intervention (your value)<br><input id="ra" class="inp" type="number" min="0.1" max="6" step="0.05"><small>For example a lower number if contact or spread is reduced. Optional.</small></label>
+ <label>Scenario B: R0 (your value)<br><input id="rb" class="inp" type="number" min="0.1" max="6" step="0.05"><small>Optional second scenario.</small></label></div>
+ <div id="q2"></div><div id="q2c"></div><div id="q2t"></div>
  <h3>3. Where the numbers come from</h3><div id="q3"></div></div>
 <div class="card"><h2>Tests that have gone quiet</h2><div id="quiet"></div></div>
 <div class="card"><h2>Do the two test types agree?</h2><div id="agree"></div></div>
@@ -133,31 +143,60 @@ function mchart(){const t=W.trajectories[+$("mr").value];const W_=900,H=230,L=44
  $("mchart").innerHTML=s+line(t.lab,"#b45309")+line(t.poct,"#0f5c4d")+`</svg><small>Effective R after the change: ${t.R_eff_poct} (below 1 means the infection dies out in this toy community; above 1 it persists at a lower level).</small>`}
 $("mr").onchange=mchart;mchart();
 
-const PV=MD.ppv,RF=MD.refs;
+const PV=MD.ppv,RF=MD.refs,BP=MD.bpg_pattern;
 const qc=$("qc");qc.innerHTML=cs.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
-function q1(){const c=cs.find(x=>x.id==qc.value),r=PV.by_community[c.id];
- $("q1").innerHTML=r?`<p>Of point-of-care tests that come back positive for people tested at <b>${c.name}</b>, about <b>${pc(r.ppv)}</b> are true positives (plausible range ${pc(r.ppv_range[0])} to ${pc(r.ppv_range[1])}). Of negatives, about ${pc(r.npv)} are true negatives (${pc(r.npv_range[0])} to ${pc(r.npv_range[1])}). Based on ${r.n} valid point-of-care tests, of which ${pc(r.positivity)} were positive.</p>`:`<p>Too few point-of-care tests here (under ${D.meta.k}) to say.</p>`;
- $("q1").innerHTML+=`<p class="note">How this is worked out: the test caught ${pc(PV.sensitivity[0])} of lab-positive samples (${pc(PV.sensitivity[1])} to ${pc(PV.sensitivity[2])}) and cleared ${pc(PV.specificity[0])} of lab-negative ones (${pc(PV.specificity[1])} to ${pc(PV.specificity[2])}), across ${PV.n_reference_samples} samples also sent to the lab. We combine that with how often tests here come back positive. The lab is the yardstick and is itself imperfect, and a true positive may be carriage rather than illness. This describes the test and the people tested here. It is not a diagnosis of anyone, and a clinician decides what a result means for a person.</p>`}
-function q2(){const c=cs.find(x=>x.id==qc.value),R0=Math.max(.1,+$("r0").value||1),D_=$("inf").value=="custom"?+$("infc").value||14:+$("inf").value,wan=+$("wan").value,N=Math.max(100,c.population||1000);
- $("infc").style.display=$("inf").value=="custom"?"block":"none";
- const g=1/D_,beta=R0*g,days=730,pts=[];let S=N-Math.max(1,N*.001),I=Math.max(1,N*.001),R=0;
- for(let d=0;d<=days;d++){if(d%7==0)pts.push(I/N);const nw=beta*S*I/N,rs=wan?R/wan:0;S+=-nw+rs+(wan?0:g*I);I+=nw-g*I;R+=wan?g*I-rs:0;if(!wan){} }
- const eq=R0>1?1-1/R0:0,ref=RF.skin_sores_nt.R0,pos=R0<ref[0]?"below":R0>ref[1]?"above":"within";
- $("q2").innerHTML=`<p>With R0 = <b>${R0}</b> and infection lasting ${D_.toFixed(1)} days, ${R0<=1?"the infection fades out in a population like this (R0 at or below 1).":"the infection persists, settling at about <b>"+pc(eq)+"</b> of people infected at any time"+(wan?" (an approximation when immunity wanes)":"")+" in a community of about "+N.toLocaleString()+"."}</p>
- <p>Published estimates for skin sores in remote Northern Territory communities are R0 <b>${ref[0]} to ${ref[1]}</b> across three datasets, so your value is <b>${pos}</b> that range. The reproduction number is affected by things like how many people share a household and how easily people can wash and treat sores. <b>This dataset has no household, crowding or hygiene fields</b>, so we cannot say which of these, if any, applies to ${c.name}, and we do not estimate a transmission rate for a community from this data. A higher or lower number you type in is a what-if, not a finding about the people there.</p>`;
- const W_=900,H=200,L=44,B=24,T_=10,mx=Math.max(...pts,.02)*1.1,X=i=>L+i/(pts.length-1)*(W_-L-10),Y=v=>T_+(1-v/mx)*(H-T_-B);
- let s=`<svg viewBox="0 0 ${W_} ${H}" width="100%" role="img" aria-label="Illustrative infected share">`;
- for(let k=0;k<=4;k++){const v=mx*k/4;s+=`<line x1="${L}" x2="${W_-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="2" y="${Y(v)+4}">${(v*100).toFixed(0)}%</text>`}
- [0,1,2].forEach(y=>s+=`<text x="${X(y*52)-10}" y="${H-6}">year ${y}</text>`);
- $("q2c").innerHTML=s+`<polyline fill="none" stroke="#0f5c4d" stroke-width="2.5" points="${pts.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/></svg><small>Share infected over two years in a simple community model starting from 0.1% infected. Illustration only.</small>`}
-function q3(){const a=RF.skin_sores_nt,b=RF.gas_general;
- $("q3").innerHTML=`<table><tr><th>Rate</th><th>Value used</th><th>Source</th></tr>
- <tr><td>Infected to recovered (skin sores)</td><td>${a.infectious_days[0].toFixed(1)} to ${a.infectious_days[1].toFixed(1)} days (95% interval ${a.infectious_days_ci[0]} to ${a.infectious_days_ci[1]}), i.e. about ${(1/a.infectious_days[1]).toFixed(3)} to ${(1/a.infectious_days[0]).toFixed(3)} per day</td><td>${a.cite}. Remote Northern Territory Aboriginal communities. Includes the effect of routine treatment.</td></tr>
- <tr><td>Reproduction number</td><td>${a.R0[0]} to ${a.R0[1]} (children under 5: 1.60; general population: 1.10; third dataset: 1.42)</td><td>Same paper, Table 2</td></tr>
- <tr><td>Recovered to susceptible</td><td>No immunity (straight back to susceptible). Waning options on this page are our sensitivity choices, not published values.</td><td>${a.immunity}; same paper</td></tr>
- <tr><td>Treated recovery (general GAS model)</td><td>${b.recovery_per_day_treated[0]} to ${b.recovery_per_day_treated[1]} per day; treatment efficacy ${b.treatment_efficacy[0]} to ${b.treatment_efficacy[1]}</td><td>${b.cite}. ${b.caveat}</td></tr></table>
- <p class="note">${RF.not_found} The skin-sore numbers are the best-matched published estimates for remote Aboriginal communities, but they come from specific datasets (one was only children under 5) and may not fit any particular community. Read them as a guide and confirm with the health service and community.</p>`}
-qc.onchange=()=>{q1();q2()};["r0","inf","infc","wan"].forEach(i=>$(i).addEventListener("input",q2));q1();q2();q3();
+const f1=v=>(Math.round(v*10)/10).toLocaleString(),f3=v=>(v*100).toFixed(1)+"%",f2=v=>(v*100).toFixed(2)+"%";
+function q1(){const c=cs.find(x=>x.id==qc.value),src=$("qsrc").value,se=PV.sensitivity[0],sp=PV.specificity[0];
+ const rg=PV.by_region[c.region],cm=PV.by_community[c.id];let n,x,lab;
+ if(src=="region"){n=rg.n;x=rg.x;lab=`${rg.name} (region population ${rg.population.toLocaleString()}; ${n} valid point-of-care tests)`}else{if(!cm){$("q1").innerHTML=`<p>Too few point-of-care tests at ${c.name} (under ${D.meta.k}). Try the region.</p>`;return}n=cm.n;x=cm.x;lab=`${c.name} (${n} valid point-of-care tests)`}
+ const po=x/n,den=se+sp-1,pi=Math.min(1,Math.max(0,(po+sp-1)/den));
+ const inf=1000*pi,TP=se*inf,FN=inf-TP,FP=(1-sp)*(1000-inf),TN=sp*(1000-inf),ppv=TP/(TP+FP);
+ const TP2=se*TP,FP2=(1-sp)*FP,ppv2=TP2/(TP2+FP2),TPn=(1-se)*TP,FPn=sp*FP,ppvn=TPn/(TPn+FPn),LR=se/(1-sp);
+ $("q1").innerHTML=`<p>Using <b>${lab}</b>: a positive point-of-care test is a true positive about <b>${f1(ppv*100)}%</b> of the time. If a second, independent test is also positive, about <b>${f2(ppv2)}</b>. If the second is negative, it falls to about <b>${f1(ppvn*100)}%</b>.</p>
+ <table><tr><th>Step</th><th>Calculation</th><th>Result</th></tr>
+ <tr><td>A. Test accuracy (against lab culture, ${PV.n_reference_samples} samples)</td><td>sensitivity = caught / lab-positive; specificity = cleared / lab-negative</td><td>${f3(se)} and ${f3(sp)}</td></tr>
+ <tr><td>B. Share of tests that came back positive here</td><td>${x} positive / ${n} valid tests</td><td>${f3(po)}</td></tr>
+ <tr><td>C. Correct for test errors to get the share truly infected among those tested</td><td>(${po.toFixed(3)} + ${sp.toFixed(3)} − 1) / (${se.toFixed(3)} + ${sp.toFixed(3)} − 1)</td><td>${f3(pi)}</td></tr>
+ <tr><td>D. Out of 1,000 people tested</td><td>infected = 1,000 × ${pi.toFixed(3)}; not infected = ${f1(1000-inf)}</td><td>${f1(inf)} infected, ${f1(1000-inf)} not</td></tr>
+ <tr><td>E. Test-positive people who are truly infected</td><td>${f1(inf)} × ${se.toFixed(3)} = <b>${f1(TP)}</b> true positives; ${f1(1000-inf)} × (1 − ${sp.toFixed(3)}) = <b>${f1(FP)}</b> false positives</td><td>${f1(TP)} of ${f1(TP+FP)}</td></tr>
+ <tr><td>F. Chance a positive is true (1st test)</td><td>${f1(TP)} / (${f1(TP)} + ${f1(FP)})</td><td><b>${f1(ppv*100)}%</b></td></tr>
+ <tr><td>G. Second test, among those who tested positive</td><td>true: ${f1(TP)} × ${se.toFixed(3)} = ${f1(TP2)}; false: ${f1(FP)} × (1 − ${sp.toFixed(3)}) = ${FP2.toFixed(2)}</td><td>${f1(TP2)} true vs ${FP2.toFixed(2)} false</td></tr>
+ <tr><td>H. Chance still true after two positives</td><td>${f1(TP2)} / (${f1(TP2)} + ${FP2.toFixed(2)}); the same as multiplying the odds by ${f1(LR)} (= ${se.toFixed(3)} / (1 − ${sp.toFixed(3)}))</td><td><b>${f2(ppv2)}</b></td></tr>
+ <tr><td>I. If the second test is negative</td><td>true: ${f1(TP)} × (1 − ${se.toFixed(3)}) = ${f1(TPn)}; false: ${f1(FP)} × ${sp.toFixed(3)} = ${f1(FPn)}</td><td>${f1(ppvn*100)}%</td></tr></table>
+ <p class="note">Read with care. The starting frequency comes from people who were <b>tested</b> here (so it reflects who gets tested), not from everyone in the region's population. The second-test figure assumes the two tests make errors independently, which is optimistic if the same swab or the same fault is behind both, so treat it as an upper bound. The lab is the yardstick and is itself imperfect, and a true positive may be carriage rather than illness. This describes the test and the group tested. It is not a diagnosis of anyone; a clinician decides what a result means for a person.</p>`}
+function mark(){document.querySelectorAll(".inp").forEach(e=>e.classList.toggle("need",e.value===""))}
+function applyEra(){const e=BP[$("era").value];$("pbpg").value=e.share_bpg;$("dbpg").value=e.mean_days_to_bpg;
+ $("pbpgs").textContent=`From this dataset: ${e.n_pos} positive tests in the ${$("era").value=="poct"?"point-of-care":"lab-culture"} period.`;$("dbpgs").textContent="From this dataset: average among those who received BPG."}
+function sim(R0s,P){const N=1000,beta=R0s/P.U,Dt=P.dbpg+P.tail,pt=P.pbpg,B=P.bpgd;let S=N-1,Iu=1,It=0,R=0,cum=0,pk=0;const pts=[];
+ for(let d=0;d<=730;d++){const I=Iu+It;if(d%7==0)pts.push(I/N);pk=Math.max(pk,I/N);const nw=beta*I/N*S;cum+=nw;
+  const u2s=Iu/P.U,t2r=It/Dt,r2s=R/B;S+=-nw+u2s+r2s;Iu+=(1-pt)*nw-u2s;It+=pt*nw-t2r;R+=t2r-r2s}
+ return{pts,peak:pk,end:pts[pts.length-1],cum,reff:beta*(pt*Dt+(1-pt)*P.U)}}
+function q2(){mark();const g=i=>$(i).value===""?null:+$(i).value;
+ const P={U:g("U"),tail:g("tail"),bpgd:g("bpgd"),pbpg:g("pbpg"),dbpg:g("dbpg")},R0=g("r0"),RA=g("ra"),RB=g("rb");
+ const miss=[["r0","R0 (baseline)"],["U","untreated infectious period"],["tail","days still infectious after BPG"],["bpgd","BPG protection days"],["pbpg","share given BPG"],["dbpg","days to BPG"]].filter(([i])=>g(i)===null).map(x=>x[1]);
+ if(P.U!==null&&P.U<=0)miss.push("untreated infectious period above 0");
+ $("q2c").innerHTML="";$("q2t").innerHTML="";
+ const gen=`<p class="mute">In a generic SIRS model the transmission number goes down when anything cuts how often an infectious person's germs reach susceptible people. Examples used in modelling are less crowding within households and better hygiene (for example washing and sore care). This is a statement about the model, not a finding about any community, and we make no claim about which factors apply anywhere.</p>`;
+ if(miss.length){$("q2").innerHTML=gen+`<p class="note"><b>Still needed to run the model:</b> ${miss.join(", ")}. We left the orange boxes empty on purpose: we found no published value for them.</p>`;return}
+ const sc=[["Baseline (counterfactual: no change)",R0,"#566561"]];if(RA!==null)sc.push(["Scenario A",RA,"#0f5c4d"]);if(RB!==null)sc.push(["Scenario B",RB,"#b45309"]);
+ const res=sc.map(([n,r,c])=>({n,r,c,...sim(r,P)})),base=res[0];
+ $("q2").innerHTML=gen+`<p>Per 1,000 people over two years, starting with one infection. BPG treatment (share, speed, protected days) is applied the same way in every scenario; only R0 changes. R0 is the number of new infections one <i>untreated</i> case causes at the start, so the effective starting number with this BPG pattern is lower (shown below).</p>`;
+ const W_=900,H=220,L=44,B=24,T_=10,mx=Math.max(...res.flatMap(r=>r.pts),.02)*1.1,X=i=>L+i/(res[0].pts.length-1)*(W_-L-10),Y=v=>T_+(1-v/mx)*(H-T_-B);
+ let sv=`<svg viewBox="0 0 ${W_} ${H}" width="100%" role="img" aria-label="Infected share by scenario">`;for(let k=0;k<=4;k++){const v=mx*k/4;sv+=`<line x1="${L}" x2="${W_-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="2" y="${Y(v)+4}">${(v*100).toFixed(1)}%</text>`}
+ [0,1,2].forEach(y=>sv+=`<text x="${X(y*52)-10}" y="${H-6}">year ${y}</text>`);
+ $("q2c").innerHTML=sv+res.map(r=>`<polyline fill="none" stroke="${r.c}" stroke-width="2.5" ${r===base?'stroke-dasharray="5 4"':""} points="${r.pts.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`).join("")+`</svg><div>${res.map(r=>`<span class="lg" style="background:${r.c}"></span>${r.n} (R0 ${r.r})`).join("")}</div>`;
+ $("q2t").innerHTML=`<div class="tblw"><table><tr><th>Scenario</th><th>R0 (untreated)</th><th>Effective R at start</th><th>Peak infected</th><th>Infected at end</th><th>New infections per 1,000</th><th>Change vs baseline</th></tr>`+
+  res.map(r=>`<tr><td>${r.n}</td><td>${r.r}</td><td>${r.reff.toFixed(2)}</td><td>${f3(r.peak)}</td><td>${f3(r.end)}</td><td>${Math.round(r.cum)}</td><td>${r===base?"–":(r.cum<=base.cum?Math.round(base.cum-r.cum)+" fewer ("+Math.round((1-r.cum/base.cum)*100)+"%)":Math.round(r.cum-base.cum)+" more")}</td></tr>`).join("")+`</table></div><small>Scenarios are what-ifs you define, not measured effects of any real intervention. Simple model: infected people leave infection after the untreated period (back to susceptible, no immunity) or, if given BPG, after the days to BPG plus the days still infectious (then protected for the BPG days, then susceptible).</small>`}
+function q3(){const a=RF.skin_sores_nt,b=RF.gas_general,p=RF.bpg;
+ $("q3").innerHTML=`<table><tr><th>Input</th><th>Value and source</th></tr>
+ <tr><td>R0 reference range (skin sores, remote NT Aboriginal communities)</td><td>${a.R0[0]} to ${a.R0[1]} (children under 5: 1.60; general population: 1.10; third dataset: 1.42). ${a.cite}, Table 2. Shown for reference only; not prefilled.</td></tr>
+ <tr><td>Infectious period of skin sores with routine treatment</td><td>${a.infectious_days[0].toFixed(1)} to ${a.infectious_days[1].toFixed(1)} days (95% interval ${a.infectious_days_ci[0]} to ${a.infectious_days_ci[1]}), same paper. This includes the effect of treatment, so it is <b>not</b> an untreated value and is not prefilled.</td></tr>
+ <tr><td>Days BPG stays in the system (default ${p.default_protection_days})</td><td>${p.default_basis} ${p.figures.join(" ")} ${p.cites.join("; ")}. ${p.caveat}</td></tr>
+ <tr><td>Recovered back to susceptible after untreated infection</td><td>${a.immunity}; same paper (Discussion).</td></tr>
+ <tr><td>Share given BPG, days to BPG</td><td>From this synthetic dataset (visit-level treatment records), by testing period. Not published values.</td></tr>
+ <tr><td>Treated recovery in a general GAS model</td><td>${b.recovery_per_day_treated[0]} to ${b.recovery_per_day_treated[1]} per day; efficacy ${b.treatment_efficacy[0]} to ${b.treatment_efficacy[1]}. ${b.cite}. ${b.caveat} Not prefilled.</td></tr></table>
+ <p class="note">Left blank on purpose (no published value found by us): untreated infectious period; days still infectious after BPG. ${RF.not_found}</p>`}
+qc.onchange=q1;$("qsrc").onchange=q1;$("era").onchange=()=>{applyEra();q2()};["r0","U","tail","bpgd","pbpg","dbpg","ra","rb"].forEach(i=>$(i).addEventListener("input",q2));applyEra();q1();q2();q3();
 $("dq").innerHTML=`<ul><li><b>Repeats and invalids:</b> ${inv[1]} point-of-care first runs were invalid, indeterminate or aborted. We use the repeat result; ${dq.unresolved} tests had no usable result even after the repeat and lab fallback.</li>
 <li><b>Sample handling:</b> ${dq.protocol_deviation[0]} of ${dq.protocol_deviation[1]} tests (${(dq.protocol_deviation[0]/dq.protocol_deviation[1]*100).toFixed(1)}%) were not collected according to protocol. They are kept in the counts, flagged here.</li>
 <li><b>Treatment records:</b> ${dq.pos_untreated[0]} of ${dq.pos_untreated[1]} positive tests have no treatment recorded. Descriptive only: it may be missing data, referral or a documented reason.</li>

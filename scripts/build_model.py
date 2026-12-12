@@ -166,3 +166,28 @@ out["refs"] = {
  "not_found": "We found no published estimate for sore-throat (pharyngitis) infectious period or waning immunity specific to remote Australian communities; enter your own and treat results as illustration."}
 (ROOT / "docs" / "model.json").write_text(json.dumps(out, separators=(",", ":")))
 print("ppv communities:", len(ppv), "sens/spec", out["ppv"]["sensitivity"], out["ppv"]["specificity"]); print(list(ppv.items())[:2])
+
+# ---------- additions: region priors, BPG treatment pattern from the data, BPG pharmacokinetic references ----------
+rg = con.execute("""select c.region_id, r.health_region, r.pop_total, count(*) n, sum(pos) x from t join communities c using (community_id) join regions r using (region_id)
+                    where t.test_type='PoCT' and pos is not null group by 1,2,3 order by 1""").fetchall()
+out["ppv"]["by_region"] = {rid: {"name": nm, "population": int(pt), "n": int(nn), "x": int(xx)} for rid, nm, pt, nn, xx in rg}
+for cid, nn, xx in pc: 
+    if cid in out["ppv"]["by_community"]: out["ppv"]["by_community"][cid]["x"] = int(xx)
+bp = {}
+for name, cond in (("poct", "t.test_type = 'PoCT'"), ("lab", "t.test_type = 'Laboratory culture'")):
+    r = con.execute(f"""select count(*), count(*) filter (where tr.treatment_administered = 'Bicillin (BPG) injection'),
+        avg(tr.days_to_treatment) filter (where tr.treatment_administered = 'Bicillin (BPG) injection')
+        from t join gas_treatment tr using (visit_id) where t.pos = 1 and {cond}""").fetchone()
+    bp[name] = {"n_pos": r[0], "share_bpg": round(r[1] / r[0], 3), "mean_days_to_bpg": round(r[2], 2)}
+out["bpg_pattern"] = bp
+out["refs"]["bpg"] = {
+  "default_protection_days": 11,
+  "default_basis": "Mean serum penicillin G level fell below 0.02 ug/mL by day 11 after one 1.2 million unit BPG injection (Broderick et al. 2011).",
+  "figures": [
+    "Half-life of serum penicillin G 4.1 days; more than 50% of people below 0.02 ug/mL on day 9 and below 0.01 on day 16; levels 'less than protective' in under 2.5 weeks (Broderick 2011).",
+    "Only 23.2% of 5,000 simulated patients kept levels above 0.02 mg/L four weeks after the last dose of 1.2 MU every 4 weeks; 'nearly fully cleared from the body within 1 month' (Neely 2014)."],
+  "cites": ["Broderick MP, Hansen CJ, Russell KL, Kaplan EL, Blumer JL, Faix DJ. PLoS One 2011;6(10):e25308, doi:10.1371/journal.pone.0025308",
+            "Neely M, Kaplan EL, Blumer JL, Faix DJ, Broderick MP. Antimicrob Agents Chemother 2014;58(11):6735-6741, doi:10.1128/AAC.02744-14"],
+  "caveat": "Measured in 329 healthy young male US military recruits given 1.2 million units (not remote-community children). The 0.02 ug/mL threshold is one proposed minimum for protection (range proposed 0.01 to 0.03). We found no source for how long a treated person stays infectious after BPG, or the infectious period of untreated infection."}
+(ROOT / "docs" / "model.json").write_text(json.dumps(out, separators=(",", ":")))
+print(out["bpg_pattern"], list(out["ppv"]["by_region"].items())[:1])
