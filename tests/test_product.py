@@ -84,3 +84,11 @@ def test_second_test_math_matches_bayes():
     r = model["ppv"]["by_community"]["C001"]; pi = (r["x"]/r["n"] + sp - 1)/(se + sp - 1)
     ppv1 = se*pi/(se*pi + (1-sp)*(1-pi)); ppv2 = se*se*pi/(se*se*pi + (1-sp)**2*(1-pi))
     assert abs(ppv1 - r["ppv"]) < 0.002 and ppv2 > ppv1
+
+def test_history_plot_data_is_consistent_and_honest():
+    h = model["history"]
+    for k in ("real", "control"):
+        d = h[k]; assert len(d["obs"]) == len(d["sirs"]) == len(d["weeks"]) == len(d["ci"][0])
+    r = h["real"]; assert r["train_metrics"]["mae_points_sirs"] > r["train_metrics"]["mae_points_flat"] - 0.5, "real data: SIRS should not clearly beat a flat line"
+    c = h["control"]; assert c["train_metrics"]["mae_points_sirs"] < 0.8 * c["train_metrics"]["mae_points_flat"], "positive control: SIRS must clearly beat flat in the fitted weeks"
+    assert "does not predict better than a flat line" in html

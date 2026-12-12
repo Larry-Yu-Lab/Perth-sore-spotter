@@ -32,6 +32,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px 8px;b
  <small>Each point compares positive visits at communities that started point-of-care testing with positive visits in the same calendar quarter at communities that had not started yet (or never did). x-axis: 3-month periods before and after a community's own start date; 0 is the first 3 months with the new test. Bars: 95% interval from resampling whole communities. Before the start the points sit near zero, which is what a fair comparison should show.</small>
  <p class="note" style="margin-top:10px"><b>Read with care.</b> This is observational synthetic data, not a trial. It assumes communities not yet started are a fair comparison for those that had; start dates may not be random. It looks at treatment timing only. Whether this reduces ARF or RHD cannot be shown here: ARF cases that link back to a Strep A visit are very few, and ARF takes years to emerge.</p></div>
 <div class="card"><h2>Could a transmission (SIRS) model explain this data?</h2><div id="mval"></div></div>
+<div class="card" id="hist"><h2>Predicted vs actual, from the first weeks</h2>
+ <label>Series <select id="hsel"><option value="real">Real data (synthetic dataset)</option><option value="control">Simulated from a known SIRS (what a good fit looks like)</option></select></label>
+ <div id="hread"></div><div id="hchart"></div><div id="htab"></div>
+ <small>Each dot is one week of pooled point-of-care and lab tests: the share that came back positive, with its 95% interval (grey bar). The model was fitted to the weeks left of the dashed line only. Right of it, the lines are forecasts of weeks the model never saw.</small></div>
 <div class="card" id="whatif"><h2>What-if: why speed matters (illustrative, not fitted)</h2><div id="mwhat"></div>
  <label>Assumed R0 before point-of-care <select id="mr"><option value="0">1.3</option><option value="1" selected>1.6</option><option value="2">2.0</option></select></label>
  <div id="mchart"></div><small>Simple SIRS community of 1,000 people, three years. Lines: share infectious over time with lab-era treatment timing (orange) and point-of-care-era timing (green), same transmission settings. Illustration of a mechanism, not a forecast for any real place.</small></div>
@@ -197,6 +201,25 @@ function q3(){const a=RF.skin_sores_nt,b=RF.gas_general,p=RF.bpg;
  <tr><td>Treated recovery in a general GAS model</td><td>${b.recovery_per_day_treated[0]} to ${b.recovery_per_day_treated[1]} per day; efficacy ${b.treatment_efficacy[0]} to ${b.treatment_efficacy[1]}. ${b.cite}. ${b.caveat} Not prefilled.</td></tr></table>
  <p class="note">Left blank on purpose (no published value found by us): untreated infectious period; days still infectious after BPG. ${RF.not_found}</p>`}
 qc.onchange=q1;$("qsrc").onchange=q1;$("era").onchange=()=>{applyEra();q2()};["r0","U","tail","bpgd","pbpg","dbpg","ra","rb"].forEach(i=>$(i).addEventListener("input",q2));applyEra();q1();q2();q3();
+
+const HI=MD.history;
+function hist(){const h=HI[$("hsel").value],n=h.obs.length,W_=900,H=260,L=44,B=28,T_=10,X=i=>L+i/(n-1)*(W_-L-10);
+ const mx=Math.min(1,Math.max(...h.ci[1])*1.05),Y=v=>T_+(1-v/mx)*(H-T_-B);let sv=`<svg viewBox="0 0 ${W_} ${H}" width="100%" role="img" aria-label="Observed versus modelled weekly positivity">`;
+ for(let k=0;k<=4;k++){const v=mx*k/4;sv+=`<line x1="${L}" x2="${W_-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="2" y="${Y(v)+4}">${(v*100).toFixed(0)}%</text>`}
+ h.weeks.forEach((w,i)=>{if(i%26==0)sv+=`<text x="${X(i)-14}" y="${H-8}">${w.slice(0,7)}</text>`});
+ h.obs.forEach((v,i)=>{sv+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h.ci[0][i])}" y2="${Y(h.ci[1][i])}" stroke="#9aa8a4" stroke-width="1.5" opacity=".6"/><circle cx="${X(i)}" cy="${Y(v)}" r="2.6" fill="#566561"/>`});
+ const xs=X(h.train_weeks-.5);sv+=`<line x1="${xs}" x2="${xs}" y1="${T_}" y2="${H-B}" stroke="currentColor" stroke-dasharray="4 3" opacity=".6"/><text x="${xs+4}" y="${T_+10}">fitted to the left · forecast to the right</text>`;
+ sv+=`<line x1="${L}" x2="${W_-10}" y1="${Y(h.flat)}" y2="${Y(h.flat)}" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/><polyline fill="none" stroke="#0f5c4d" stroke-width="2.5" points="${h.sirs.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`;
+ $("hchart").innerHTML=sv+`</svg><div><span class="lg" style="background:#566561"></span>Actual weekly positivity<span class="lg" style="background:#0f5c4d"></span>SIRS model<span class="lg" style="background:#b45309"></span>Flat line (${(h.flat*100).toFixed(0)}%, no model)</div>`;
+ const tm=h.train_metrics,m=h.test_metrics,wk=v=>v.toFixed(2);
+ $("htab").innerHTML=`<table><tr><th>Typical weekly error (percentage points, weighted by tests)</th><th>SIRS model</th><th>Flat line</th></tr>
+ <tr><td>Weeks the model was fitted to (first ${h.train_weeks})</td><td>${wk(tm.mae_points_sirs)}</td><td>${wk(tm.mae_points_flat)}</td></tr>
+ <tr><td>Held-out weeks (forecast)</td><td>${wk(m.mae_points_sirs)}</td><td>${wk(m.mae_points_flat)}</td></tr>
+ <tr><td>Held-out weeks inside the model's 95% range</td><td>${(m.within_95_sirs*100).toFixed(0)}%</td><td>${(m.within_95_flat*100).toFixed(0)}%</td></tr></table>`;
+ const better=tm.mae_points_flat-tm.mae_points_sirs;
+ $("hread").innerHTML=$("hsel").value=="real"?`<p>On the real data the SIRS model <b>does not predict better than a flat line</b>: its error is ${wk(tm.mae_points_sirs)} points on the weeks it was fitted to, against ${wk(tm.mae_points_flat)} for the flat line, and ${wk(m.mae_points_sirs)} against ${wk(m.mae_points_flat)} on weeks it hadn't seen. The weekly dots bounce around ${(h.flat*100).toFixed(0)}% by about as much as chance alone allows, from the first week onward. There is no initial spread in these data for a model to capture, so we do not use a fitted model to predict infections.</p>`
+  :`<p>For comparison, here is the same method on data we <b>simulated from a SIRS model with a known early outbreak</b>. The fitted model follows the early rise and fall (error ${wk(tm.mae_points_sirs)} points on the fitted weeks versus ${wk(tm.mae_points_flat)} for a flat line). After the outbreak settles the two are about equal, which is why forecasting far ahead is the weaker test. This shows the method can find a spread when one exists. Real data from a service could be checked the same way.</p>`}
+$("hsel").onchange=hist;hist();
 $("dq").innerHTML=`<ul><li><b>Repeats and invalids:</b> ${inv[1]} point-of-care first runs were invalid, indeterminate or aborted. We use the repeat result; ${dq.unresolved} tests had no usable result even after the repeat and lab fallback.</li>
 <li><b>Sample handling:</b> ${dq.protocol_deviation[0]} of ${dq.protocol_deviation[1]} tests (${(dq.protocol_deviation[0]/dq.protocol_deviation[1]*100).toFixed(1)}%) were not collected according to protocol. They are kept in the counts, flagged here.</li>
 <li><b>Treatment records:</b> ${dq.pos_untreated[0]} of ${dq.pos_untreated[1]} positive tests have no treatment recorded. Descriptive only: it may be missing data, referral or a documented reason.</li>

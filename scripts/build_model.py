@@ -71,7 +71,8 @@ def evaluate(n, x, ntr):
     sl, th = fit_sirs(n_tr, x_tr)
     l_sirs = ll(sirs_series(*th, len(n))[ntr:], n_te, x_te)
     l_tr_const = ll(np.full(len(n_tr), p_const), n_tr, x_tr)
-    return {"n_train_weeks": int(len(n_tr)), "train_gain_sirs_over_constant": round(sl - l_tr_const, 1), "n_test_weeks": int(len(n_te)), "loglik_constant": round(l_const, 1), "loglik_sirs": round(l_sirs, 1),
+    pred = sirs_series(*th, len(n))
+    return {"_pred": pred.tolist(), "_const": float(p_const), "n_train_weeks": int(len(n_tr)), "train_gain_sirs_over_constant": round(sl - l_tr_const, 1), "n_test_weeks": int(len(n_te)), "loglik_constant": round(l_const, 1), "loglik_sirs": round(l_sirs, 1),
             "sirs_minus_constant": round(l_sirs - l_const, 1), "const_p": round(float(p_const), 4),
             "sirs_params": {"R0": round(th[0], 2), "waning_per_week": round(th[1], 3), "scale": round(th[2], 2), "I0": round(th[3], 4)}}
 real = evaluate(n, x, ntr)
@@ -110,7 +111,25 @@ def trajectory(R0_lab, U=14, tail=2, days=3 * 365, N=1000, wan=1 / 180):
     res["R_eff_poct"] = round(beta * dp, 2); res["R0_lab"] = R0_lab
     return res
 traj = [trajectory(r) for r in (1.3, 1.6, 2.0)]
-out = {"data_signal": {"weeks": T, "pooled_positivity": round(float(pm), 4), "acf1_community_weekly": round(acf1, 3),
+def history(n, x, r, label):
+    pred = np.array(r.pop("_pred")); pc_ = r.pop("_const"); te = slice(ntr, None); nn, xx = n[te], x[te]
+    po = xx / nn; mae = lambda q: round(float(np.sum(nn * np.abs(po - q)) / nn.sum()) * 100, 2)
+    rm = lambda q: round(float(np.sqrt(np.sum(nn * (po - q) ** 2) / nn.sum())) * 100, 2)
+    q_s, q_c = pred[te], np.full(len(po), pc_)
+    def cover(q):   # share of held-out weeks whose count falls inside the model's 95% binomial prediction interval
+        sd = np.sqrt(nn * q * (1 - q)); return round(float(np.mean(np.abs(xx - nn * q) <= 1.96 * sd)), 3)
+    lo, hi = [], []
+    for a, b in zip(x, n):
+        p_ = a / b; d = 1 + 3.84 / b; c = (p_ + 1.96 ** 2 / (2 * b)) / d; h = 1.96 * math.sqrt(p_ * (1 - p_) / b + 3.84 / (4 * b * b)) / d; lo.append(round(c - h, 4)); hi.append(round(c + h, 4))
+    trn = slice(0, ntr); n1, x1 = n[trn], x[trn]; po1 = x1 / n1
+    mae1 = lambda q: round(float(np.sum(n1 * np.abs(po1 - q)) / n1.sum()) * 100, 2)
+    train_metrics = {"mae_points_sirs": mae1(pred[trn]), "mae_points_flat": mae1(np.full(len(po1), pc_))}
+    return {"train_metrics": train_metrics, "label": label, "train_weeks": ntr, "weeks": [str(r_[0])[:10] for r_ in wk], "n": n.astype(int).tolist(), "x": x.astype(int).tolist(),
+            "obs": [round(float(a / b), 4) for a, b in zip(x, n)], "ci": [lo, hi], "sirs": [round(float(v), 4) for v in pred], "flat": round(pc_, 4),
+            "test_metrics": {"mae_points_sirs": mae(q_s), "mae_points_flat": mae(q_c), "rmse_points_sirs": rm(q_s), "rmse_points_flat": rm(q_c),
+                             "within_95_sirs": cover(q_s), "within_95_flat": cover(q_c)}}
+hist_real = history(n, x, real, "Real data"); hist_ctrl = history(n, xs, ctrl, "Simulated from a known SIRS (positive control)")
+out = {"history": {"real": hist_real, "control": hist_ctrl}, "data_signal": {"weeks": T, "pooled_positivity": round(float(pm), 4), "acf1_community_weekly": round(acf1, 3),
                        "dispersion_chi2": round(chi, 1), "dispersion_df": T - 1, "season_chi2": round(chi_season, 1), "season_df": 11,
                        "persistence_after_positive_vs_negative_60d": pers},
        "validation": {"train_weeks": ntr, "test_weeks": T - ntr, "real": real, "positive_control": ctrl},
