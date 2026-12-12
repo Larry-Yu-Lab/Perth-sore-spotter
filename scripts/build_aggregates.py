@@ -74,5 +74,5 @@ agg = {
 (ROOT / "docs" / "agg.json").write_text(json.dumps(agg, separators=(",", ":"), default=str))
 print("wrote docs/agg.json", (ROOT / "docs" / "agg.json").stat().st_size, "bytes")
 print(agg["overall_method"]); print(agg["dq"])
-html = (ROOT / "scripts" / "template.html").read_text().replace("__DATA__", (ROOT / "docs" / "agg.json").read_text()).replace("__SILVER__", (ROOT / "docs" / "silver.json").read_text())
+html = (ROOT / "scripts" / "template.html").read_text().replace("__DATA__", (ROOT / "docs" / "agg.json").read_text()).replace("__SILVER__", (ROOT / "docs" / "silver.json").read_text()).replace("__MODEL__", (ROOT / "docs" / "model.json").read_text())
 (ROOT / "docs" / "index.html").write_text(html); print("wrote docs/index.html")

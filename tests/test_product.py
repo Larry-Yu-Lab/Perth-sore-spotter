@@ -46,3 +46,16 @@ def test_guard_scope_refusals():
         except guard.GuardError: pass
 def test_suppress_blanks_counts_and_rates():
     rows, n = guard.suppress(["g", "n", "positivity"], [("a", 3, .3), ("b", 9, .5)]); assert rows[0][1:] == [None, None] and n == 1
+
+model = json.loads((ROOT / "docs" / "model.json").read_text())
+def test_sirs_validation_is_honest_about_the_data():
+    v = model["validation"]
+    assert v["real"]["train_gain_sirs_over_constant"] < 5, "if SIRS suddenly fits, re-check before claiming dynamics"
+    assert v["positive_control"]["train_gain_sirs_over_constant"] > 30, "fitting method must detect a known signal"
+    assert abs(v["positive_control"]["sirs_params"]["R0"] - v["positive_control"]["truth"]["R0"]) < 0.3
+def test_no_fitted_transmission_rate_is_claimed():
+    assert "do not report a fitted transmission rate" in html
+    assert "not a number for any one person" in html
+def test_whatif_uses_data_for_treatment_and_flags_assumptions():
+    w = model["whatif"]; assert w["era"]["lab"]["mean_days_to_treatment"] > w["era"]["poct"]["mean_days_to_treatment"]
+    assert "Assumptions, not from the data" in w["assumptions"]["note"]
