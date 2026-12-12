@@ -7,7 +7,9 @@ import duckdb, json, math, pathlib, datetime as dt
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 K = 5
 con = duckdb.connect()
-for f in (ROOT / "data").glob("*.csv"):
+DATA = ROOT / "data_clean"   # cleaned copy of data/, see data_clean/CLEANING.md (rebuild: python scripts/clean_data.py)
+for f in DATA.glob("*.csv"):
+    if f.stem == "changes": continue   # cleaning log, not a dataset table
     con.execute(f"create table {f.stem} as select * from read_csv_auto('{f}', sample_size=-1)")
 
 # ---- 1. staggered comparison (positives only), plain Python, no regression ----

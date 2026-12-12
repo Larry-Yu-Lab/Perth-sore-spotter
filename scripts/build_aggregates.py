@@ -1,10 +1,12 @@
-"""Build suppressed aggregates for the dashboard. Reads data/*.csv, writes docs/agg.json.
+"""Build suppressed aggregates for the dashboard. Reads data_clean/*.csv (cleaned data), writes docs/agg.json.
 Only counts and rates over groups leave this script; no participant/visit rows. Cells with n_valid < K are blanked."""
 import duckdb, json, math, pathlib, datetime as dt
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 K = 5
 con = duckdb.connect()
-for f in (ROOT / "data").glob("*.csv"):
+DATA = ROOT / "data_clean"   # cleaned copy of data/, see data_clean/CLEANING.md (rebuild: python scripts/clean_data.py)
+for f in DATA.glob("*.csv"):
+    if f.stem == "changes": continue   # cleaning log, not a dataset table
     con.execute(f"create table {f.stem} as select * from read_csv_auto('{f}', sample_size=-1)")
 
 # One row per test with a FINAL result (dataset README: result_2 if present, else result_1; if PoCT never gave a
@@ -68,6 +70,10 @@ agg = {
     "visits_poct_flag_mismatch": con.execute("""select count(*) from gas_visits v join communities c using(community_id)
         where (v.poct_available='Yes') <> (c.poct_start_date is not null and v.visit_date>=c.poct_start_date)""").fetchone()[0],
     "duplicate_visit_rows": con.execute("select count(*) from (select 1 from gas_visits group by participant_id, visit_date having count(*)>1)").fetchone()[0],
+    # what scripts/clean_data.py took out before these numbers were made (counts only)
+    "cleaning": {"removed_visits": sum(1 for _ in open(DATA / "removed" / "gas_visits.csv")) - 1,
+                 "removed_hl7_duplicates": sum(1 for l in open(DATA / "removed" / "gas_poct_hl7_messages.csv") if "R1 " in l),
+                 "blanked_skin_sores": sum(1 for l in open(DATA / "changes.csv") if "skin_sores_present" in l)},
   },
 }
 (ROOT / "docs").mkdir(exist_ok=True)
