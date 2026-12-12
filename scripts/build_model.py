@@ -198,6 +198,13 @@ for name, cond in (("poct", "t.test_type = 'PoCT'"), ("lab", "t.test_type = 'Lab
         avg(tr.days_to_treatment) filter (where tr.treatment_administered = 'Bicillin (BPG) injection')
         from t join gas_treatment tr using (visit_id) where t.pos = 1 and {cond}""").fetchone()
     bp[name] = {"n_pos": r[0], "share_bpg": round(r[1] / r[0], 3), "mean_days_to_bpg": round(r[2], 2)}
+for name, cond in (("poct", "t.test_type = 'PoCT'"), ("lab", "t.test_type = 'Laboratory culture'")):
+    r = con.execute(f"""select count(*), count(*) filter (where tr.treatment_administered = 'Bicillin (BPG) injection')
+        from t join gas_treatment tr using (visit_id) where t.pos = 0 and {cond}""").fetchone()
+    bp[name]["n_neg"] = r[0]; bp[name]["share_bpg_neg"] = round(r[1] / r[0], 3)
+vr = con.execute("""select count(*) * 1000.0 / (select sum(population) from communities where in_gas_trial = 'Yes')
+    / (date_diff('day', min(visit_date), max(visit_date)) / 365.25) from t""").fetchone()[0]
+bp["visits_per_1000_per_year"] = round(vr, 2)
 out["bpg_pattern"] = bp
 out["refs"]["bpg"] = {
   "default_protection_days": 11,
