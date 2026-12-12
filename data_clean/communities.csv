@@ -1,0 +1,60 @@
+community_id,community_name,clinic_name,region_id,remoteness,lat,lon,population,in_gas_trial,poct_start_date
+C001,Boab Hill,Boab Hill Clinic,R01,Very Remote,-12.201,131.421,15253,Yes,2023-08-01
+C002,Quandong Bay,Quandong Bay Health Centre,R01,Very Remote,-12.362,130.055,19518,Yes,2023-11-01
+C003,Bloodwood Valley,Bloodwood Valley Clinic,R01,Very Remote,-11.995,130.578,13750,Yes,
+C004,Spinifex Beach,Spinifex Beach Clinic,R01,Very Remote,-11.959,130.29,12597,Yes,2023-10-01
+C005,Billabong Point,Billabong Point Health Centre,R02,Very Remote,-12.672,137.086,5243,Yes,2023-10-01
+C006,Grevillea Bay,Grevillea Bay Clinic,R02,Very Remote,-11.82,136.442,4904,Yes,2024-04-01
+C007,Wallaby Valley,Wallaby Valley Clinic,R02,Very Remote,-12.383,136.399,2762,Yes,2024-03-01
+C008,Stony Plains,Stony Plains Health Centre,R02,Very Remote,-12.72,135.893,5489,Yes,2024-12-01
+C009,Pandanus Plains,Pandanus Plains Health Centre,R03,Very Remote,-14.353,132.737,7811,Yes,2024-10-01
+C010,Bluebush Ridge,Bluebush Ridge Health Centre,R03,Very Remote,-14.363,131.907,2280,Yes,2023-09-01
+C011,Ghost Gum Creek,Ghost Gum Creek Health Centre,R03,Very Remote,-14.984,132.095,4858,Yes,
+C012,Mangrove Rocks,Mangrove Rocks Health Centre,R03,Very Remote,-15.265,131.866,5529,Yes,
+C013,Coolibah Springs,Coolibah Springs Clinic,R04,Very Remote,-19.719,133.58,1974,Yes,
+C014,Desert Oak Well,Desert Oak Well Health Centre,R04,Very Remote,-19.297,134.093,1378,Yes,2024-12-01
+C015,Stony Waters,Stony Waters Clinic,R04,Very Remote,-19.899,133.448,2598,Yes,2024-12-01
+C016,Jabiru Point,Jabiru Point Clinic,R04,Very Remote,-18.915,134.549,2367,Yes,2024-09-01
+C017,Spinifex Springs,Spinifex Springs Clinic,R05,Remote,-23.78,133.344,11779,Yes,2024-09-01
+C018,Dingo Waters,Dingo Waters Health Centre,R05,Remote,-24.282,134.522,11951,Yes,2024-12-01
+C019,Red Gum Lagoon,Red Gum Lagoon Clinic,R05,Remote,-23.822,134.109,7949,Yes,2024-10-01
+C020,Paperbark Point,Paperbark Point Health Centre,R06,Very Remote,-18.553,123.005,10459,Yes,2024-01-01
+C021,Mangrove Gorge,Mangrove Gorge Health Centre,R06,Very Remote,-17.796,121.381,2216,Yes,2025-01-01
+C022,Banksia Beach,Banksia Beach Health Centre,R06,Very Remote,-17.451,121.489,5106,Yes,2023-09-01
+C023,Emu Flat,Emu Flat Health Centre,R06,Very Remote,-17.172,122.369,7177,Yes,2024-09-01
+C024,Barra Valley,Barra Valley Clinic,R07,Remote,-20.958,118.697,1974,Yes,2024-02-01
+C025,Paperbark Plains,Paperbark Plains Health Centre,R07,Remote,-20.023,119.009,6360,Yes,2025-01-01
+C026,Grevillea Lagoon,Grevillea Lagoon Health Centre,R07,Remote,-19.561,118.114,7344,Yes,2024-12-01
+C027,Sandy Beach,Sandy Beach Health Centre,R08,Remote,-30.723,121.031,1452,Yes,2023-09-01
+C028,Mangrove Station,Mangrove Station Health Centre,R08,Remote,-31.569,121.353,8280,Yes,2024-02-01
+C029,Tamarind Beach,Tamarind Beach Clinic,R08,Remote,-30.303,122.173,4506,Yes,2024-11-01
+C030,Jabiru Plains,Jabiru Plains Health Centre,R09,Outer Regional,-29.51,115.054,3815,No,
+C031,Mango Bore,Mango Bore Clinic,R09,Outer Regional,-29.246,113.931,8344,No,
+C032,Perth Metro North,Perth Metro North Community Health Service,R10,Major City,-31.838,115.769,53453,No,
+C033,Perth Metro South,Perth Metro South Community Health Service,R10,Major City,-32.007,115.943,16946,No,
+C034,Brolga Well,Brolga Well Clinic,R11,Very Remote,-10.434,141.68,4112,Yes,
+C035,Red Gum Island,Red Gum Island Clinic,R11,Very Remote,-11.244,141.543,4778,Yes,2025-01-01
+C036,Quandong Station,Quandong Station Health Centre,R11,Very Remote,-10.938,142.199,11286,Yes,2023-09-01
+C037,Boab Plains,Boab Plains Clinic,R11,Very Remote,-10.964,142.985,7663,Yes,2023-09-01
+C038,Red Gum Beach,Red Gum Beach Health Centre,R12,Remote,-19.951,140.038,4348,Yes,2024-05-01
+C039,Pandanus Flat,Pandanus Flat Clinic,R12,Remote,-21.598,138.786,5564,Yes,2023-07-01
+C040,Brolga Valley,Brolga Valley Clinic,R12,Remote,-21.211,139.545,5286,Yes,2024-03-01
+C041,Wattle Hill,Wattle Hill Health Centre,R13,Outer Regional,-16.647,146.431,6951,No,
+C042,Mulga Crossing,Mulga Crossing Health Centre,R13,Outer Regional,-16.477,146.34,44248,No,
+C043,Saltwater Valley,Saltwater Valley Health Centre,R14,Outer Regional,-19.901,147.578,30777,No,
+C044,Bluebush Downs,Bluebush Downs Health Centre,R14,Outer Regional,-19.883,146.128,6022,No,
+C045,Brisbane Metro North,Brisbane Metro North Community Health Service,R15,Major City,-27.443,153.084,26046,No,
+C046,Brisbane Metro South,Brisbane Metro South Community Health Service,R15,Major City,-27.502,152.975,34753,No,
+C047,Red Gum Hill,Red Gum Hill Health Centre,R16,Very Remote,-27.197,132.64,2090,Yes,2023-12-01
+C048,Lily Station,Lily Station Health Centre,R16,Very Remote,-25.862,132.765,1255,Yes,2023-07-01
+C049,Stony Beach,Stony Beach Clinic,R16,Very Remote,-25.977,132.296,1906,Yes,2023-12-01
+C050,Ghost Gum Lagoon,Ghost Gum Lagoon Health Centre,R16,Very Remote,-26.415,132.066,4668,Yes,2024-05-01
+C051,Adelaide Metro North,Adelaide Metro North Community Health Service,R17,Major City,-35.0,138.492,27587,No,
+C052,Adelaide Metro South,Adelaide Metro South Community Health Service,R17,Major City,-34.937,138.575,10812,No,
+C053,NSW Region A North,NSW Region A North Community Health Service,R18,Inner Regional,-32.286,148.656,34745,No,
+C054,NSW Region A South,NSW Region A South Community Health Service,R18,Inner Regional,-32.311,148.735,22854,No,
+C055,Sandy Valley,Sandy Valley Health Centre,R19,Remote,-31.711,141.089,1506,Yes,2023-09-01
+C056,Saltwater Island,Saltwater Island Health Centre,R19,Remote,-31.599,142.119,2052,Yes,2024-08-01
+C057,Grevillea Point,Grevillea Point Clinic,R19,Remote,-32.679,141.876,2681,Yes,2023-12-01
+C058,Sydney Metro North,Sydney Metro North Community Health Service,R20,Major City,-33.78,151.238,70575,No,
+C059,Sydney Metro South,Sydney Metro South Community Health Service,R20,Major City,-33.785,151.299,44624,No,

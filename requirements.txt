@@ -3,3 +3,4 @@ numpy
 sqlglot
 pyyaml
 pytest
+pandas

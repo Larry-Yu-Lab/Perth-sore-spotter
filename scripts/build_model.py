@@ -11,7 +11,9 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 rng = np.random.default_rng(11); random.seed(11)
 con = duckdb.connect()
-for f in (ROOT / "data").glob("*.csv"):
+DATA = ROOT / "data_clean"   # cleaned copy of data/ (see data_clean/CLEANING.md)
+for f in DATA.glob("*.csv"):
+    if f.stem == "changes": continue   # cleaning log, not a dataset table
     con.execute(f"create table {f.stem} as select * from read_csv_auto('{f}', sample_size=-1)")
 con.execute("""create view t as select v.visit_id, v.participant_id, v.community_id, v.visit_date, t.test_type,
   case when coalesce(t.result_2_if_repeat,t.result_1)='Strep A detected' or (t.result_2_if_repeat is null and t.lab_culture_result='Strep A detected') then 1
