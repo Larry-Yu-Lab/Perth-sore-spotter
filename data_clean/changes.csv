@@ -1,0 +1,839 @@
+table,key,column,old_value,new_value,reason
+gas_visits,V000114,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000156,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000195,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000214,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000348,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000368,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000372,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000382,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000413,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000436,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000459,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000508,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000521,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000547,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000586,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000632,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000682,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000747,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000764,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000774,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000778,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000792,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000859,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000887,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000891,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000895,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000934,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000938,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000940,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V000983,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001009,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001083,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001087,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001142,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001175,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001252,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001330,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001380,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001398,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001445,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001486,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001493,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001500,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001578,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001603,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001653,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001728,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001751,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001793,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001798,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001810,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001844,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001845,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001893,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001897,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001970,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V001979,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002000,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002013,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002016,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002020,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002043,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002088,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002100,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002116,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002151,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002172,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002174,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002182,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002184,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002187,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002189,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002196,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002227,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002237,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002238,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002264,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002358,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002402,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002425,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002453,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002456,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002483,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002565,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002595,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002604,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002626,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002775,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002821,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002825,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002830,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002841,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002869,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002881,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002913,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002916,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V002921,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003019,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003029,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003034,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003047,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003060,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003064,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003082,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003193,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003210,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003242,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003277,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003297,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003324,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003353,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003361,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003394,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003400,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003496,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003520,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003539,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003544,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003633,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003662,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003763,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003781,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003810,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003833,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003844,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003845,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003849,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003850,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003895,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003912,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003970,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V003986,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004023,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004025,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004099,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004108,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004115,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004120,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004183,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004193,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004223,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004263,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004278,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004288,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004291,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004300,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004307,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004331,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004403,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004446,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004453,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004462,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004463,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004498,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004517,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004520,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004527,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004528,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004562,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004565,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004710,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004725,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004729,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004737,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004742,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004744,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004749,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004754,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004788,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004809,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004822,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004852,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004877,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004893,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004936,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V004972,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005003,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005005,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005198,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005231,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005288,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005307,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005324,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005335,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005337,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005348,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005377,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005390,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005395,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005445,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005453,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005551,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005561,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005566,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005629,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005670,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005675,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005701,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005727,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005754,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005788,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005801,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005830,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005847,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005851,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005863,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V005919,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006008,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006010,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006032,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006035,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006075,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006179,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006193,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006200,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006234,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006247,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006253,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006291,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006353,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006378,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006382,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006416,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006434,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006513,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006538,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006596,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006611,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006635,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006670,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006675,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006694,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006770,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006777,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006797,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006807,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006821,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006879,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006896,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006911,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006949,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006958,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006977,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V006986,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007044,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007081,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007107,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007108,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007113,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007114,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007138,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007154,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007172,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007208,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007248,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007271,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007321,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007337,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007353,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007367,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007372,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007382,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007394,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007418,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007425,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007426,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007479,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007562,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007774,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007796,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007809,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007812,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007853,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007898,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007919,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007936,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007965,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V007988,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008091,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008132,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008139,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008144,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008153,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008190,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008206,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008250,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008266,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008277,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008377,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008516,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008538,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008600,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008623,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008652,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008661,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008687,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008688,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008689,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008701,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008731,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008773,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008796,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008805,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008841,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008844,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008845,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008851,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008894,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008918,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008935,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008949,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008971,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008982,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V008999,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009005,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009014,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009027,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009047,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009067,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009085,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009087,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009118,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009129,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009172,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009178,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009184,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009187,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009253,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009255,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009302,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009308,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009315,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009317,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009382,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009495,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009515,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009544,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009569,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009639,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009687,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009740,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009753,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009768,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009791,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009847,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009890,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V009919,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010021,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010069,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010099,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010127,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010136,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010152,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010163,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010169,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010196,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010225,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010228,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010250,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010258,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010265,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010268,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010325,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010382,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010387,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010427,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010482,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010512,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010530,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010552,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010555,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010557,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010581,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010588,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010652,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010666,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010667,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010724,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010731,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010796,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010854,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010891,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010922,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010979,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V010984,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011012,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011015,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011039,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011077,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011153,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011159,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011160,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011179,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011212,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011335,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011373,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011391,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011433,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011447,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011464,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011483,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011488,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011490,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011503,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011517,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011541,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011557,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011575,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011579,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011582,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011603,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011609,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011670,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011687,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011742,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011797,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011798,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011811,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011853,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011890,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011904,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011927,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V011962,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012007,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012011,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012097,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012136,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012159,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012166,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012171,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012188,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012198,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012202,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012228,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012422,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012445,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012466,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012505,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+gas_visits,V012540,skin_sores_present,No,,V1 contradicts the impetigo (skin sore) diagnosis; true value unknown
+patients,P00057,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00174,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00179,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00190,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00224,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00233,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00248,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00299,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00329,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00399,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00419,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00584,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00588,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00633,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00718,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00763,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00786,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00792,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00882,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P00954,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P01109,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P01129,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P01137,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P01445,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P01473,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P01565,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P01580,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P01772,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P01837,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P01873,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02104,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02197,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02198,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02217,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02225,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02495,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02499,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02533,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02593,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02598,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02674,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02884,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P02951,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03038,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03044,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03070,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03148,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03153,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03234,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03249,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03335,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03382,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03408,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03433,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03493,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03540,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03581,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03597,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03673,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03885,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03891,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P03953,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04050,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04095,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04162,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04203,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04265,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04348,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04435,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04620,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04657,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04670,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04676,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04698,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04833,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04837,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P04891,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05025,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05029,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05071,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05078,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05109,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05139,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05190,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05241,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05286,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05289,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05297,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05322,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05349,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05396,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05479,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05503,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05514,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05730,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05784,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05819,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05837,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P05880,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06013,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06148,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06274,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06411,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06447,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06511,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06588,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06626,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06651,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06944,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P06954,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P07027,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P07168,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P07319,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P07389,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P07410,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P07744,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P07762,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P07856,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P07902,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P07989,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08082,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08255,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08261,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08341,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08377,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08401,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08412,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08414,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08489,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08551,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08645,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08654,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08769,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08776,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08858,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08920,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P08932,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09100,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09116,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09446,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09448,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09476,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09483,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09494,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09547,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09616,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09726,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09797,indigenous_status,Non-Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09887,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P09992,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+patients,P10019,indigenous_status,Indigenous,,V2 person chose 'Prefer not to say'; a status should not be assigned
+monthly_counts,R01 2010-04,arf_cases_indigenous,14,13,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2010-04,rate_per_100k_indigenous,22.91,21.27,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2011-06,arf_cases_indigenous,12,9,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2011-06,rate_per_100k_indigenous,19.29,14.47,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2011-09,arf_cases_indigenous,11,10,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2011-09,rate_per_100k_indigenous,17.68,16.07,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2012-01,arf_cases_indigenous,14,13,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2012-01,rate_per_100k_indigenous,22.1,20.52,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2012-02,arf_cases_indigenous,6,5,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2012-02,rate_per_100k_indigenous,9.47,7.89,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2012-04,arf_cases_indigenous,14,13,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2012-04,rate_per_100k_indigenous,22.1,20.52,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2013-01,arf_cases_indigenous,19,18,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2013-01,rate_per_100k_indigenous,29.47,27.92,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2013-03,arf_cases_indigenous,18,17,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2013-03,rate_per_100k_indigenous,27.92,26.37,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2014-01,arf_cases_indigenous,19,18,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2014-01,rate_per_100k_indigenous,28.95,27.43,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2014-02,arf_cases_indigenous,18,16,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2014-02,rate_per_100k_indigenous,27.42,24.37,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2014-12,arf_cases_indigenous,13,12,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2014-12,rate_per_100k_indigenous,19.8,18.28,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2015-03,arf_cases_indigenous,14,13,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2015-03,rate_per_100k_indigenous,20.95,19.45,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2016-01,arf_cases_indigenous,21,19,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2016-01,rate_per_100k_indigenous,30.87,27.93,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2016-02,arf_cases_indigenous,22,21,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2016-02,rate_per_100k_indigenous,32.34,30.87,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2016-05,arf_cases_indigenous,16,15,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2016-05,rate_per_100k_indigenous,23.52,22.05,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2017-02,arf_cases_indigenous,21,20,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2017-02,rate_per_100k_indigenous,30.33,28.89,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2017-06,arf_cases_indigenous,10,9,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2017-06,rate_per_100k_indigenous,14.44,13.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2017-09,arf_cases_indigenous,13,12,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2017-09,rate_per_100k_indigenous,18.77,17.33,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2017-10,arf_cases_indigenous,10,9,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2017-10,rate_per_100k_indigenous,14.44,13.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2018-08,arf_cases_indigenous,9,8,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2018-08,rate_per_100k_indigenous,12.77,11.35,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2019-03,arf_cases_indigenous,11,10,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2019-03,rate_per_100k_indigenous,15.33,13.94,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2019-04,arf_cases_indigenous,19,18,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2019-04,rate_per_100k_indigenous,26.47,25.08,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-01,arf_cases_indigenous,19,18,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-01,rate_per_100k_indigenous,25.55,24.21,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-02,arf_cases_indigenous,19,18,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-02,rate_per_100k_indigenous,25.55,24.21,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-03,arf_cases_indigenous,11,10,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-03,rate_per_100k_indigenous,14.79,13.45,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-04,arf_cases_indigenous,12,11,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-04,rate_per_100k_indigenous,16.14,14.80,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-06,arf_cases_indigenous,14,13,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-06,rate_per_100k_indigenous,18.82,17.48,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-12,arf_cases_indigenous,20,19,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2021-12,rate_per_100k_indigenous,26.89,25.55,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2022-01,arf_cases_indigenous,22,21,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2022-01,rate_per_100k_indigenous,29.06,27.74,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2023-12,arf_cases_indigenous,25,24,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2023-12,rate_per_100k_indigenous,32.44,31.14,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2024-01,arf_cases_indigenous,22,21,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2024-01,rate_per_100k_indigenous,28.04,26.77,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2024-03,arf_cases_indigenous,19,18,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2024-03,rate_per_100k_indigenous,24.22,22.95,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2024-04,arf_cases_indigenous,15,14,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2024-04,rate_per_100k_indigenous,19.12,17.85,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2024-12,arf_cases_indigenous,16,15,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2024-12,rate_per_100k_indigenous,20.39,19.12,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2025-01,arf_cases_indigenous,23,22,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2025-01,rate_per_100k_indigenous,28.8,27.55,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2025-02,arf_cases_indigenous,26,25,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R01 2025-02,rate_per_100k_indigenous,32.55,31.30,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2012-04,arf_cases_indigenous,8,7,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2012-04,rate_per_100k_indigenous,41.96,36.72,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2014-09,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2014-09,rate_per_100k_indigenous,25.3,20.24,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2015-09,arf_cases_indigenous,7,6,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2015-09,rate_per_100k_indigenous,34.8,29.83,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2018-06,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2018-06,rate_per_100k_indigenous,18.85,14.14,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2023-05,arf_cases_indigenous,6,5,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2023-05,rate_per_100k_indigenous,25.86,21.55,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2025-12,arf_cases_indigenous,7,6,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R02 2025-12,rate_per_100k_indigenous,29.11,24.95,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2010-01,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2010-01,rate_per_100k_indigenous,9.77,4.88,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2010-05,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2010-05,rate_per_100k_indigenous,14.65,9.77,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2010-11,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2010-11,rate_per_100k_indigenous,24.42,19.54,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2011-01,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2011-01,rate_per_100k_indigenous,19.19,14.39,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2012-06,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2012-06,rate_per_100k_indigenous,9.42,4.71,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2015-07,arf_cases_indigenous,6,5,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2015-07,rate_per_100k_indigenous,26.8,22.33,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2018-04,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2018-04,rate_per_100k_indigenous,16.93,12.70,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2018-06,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2018-06,rate_per_100k_indigenous,21.17,16.94,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2019-03,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2019-03,rate_per_100k_indigenous,12.48,8.32,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2019-04,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2019-04,rate_per_100k_indigenous,12.48,8.32,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2021-02,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2021-02,rate_per_100k_indigenous,12.04,8.03,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2021-03,arf_cases_indigenous,8,7,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2021-03,rate_per_100k_indigenous,32.1,28.09,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2023-03,arf_cases_indigenous,6,5,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2023-03,rate_per_100k_indigenous,23.23,19.36,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2024-12,arf_cases_indigenous,6,5,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R03 2024-12,rate_per_100k_indigenous,22.82,19.02,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R04 2018-03,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R04 2018-03,rate_per_100k_indigenous,10.42,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R04 2022-11,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R04 2022-11,rate_per_100k_indigenous,48.52,38.82,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2011-03,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2011-03,rate_per_100k_indigenous,12.4,9.30,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2011-04,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2011-04,rate_per_100k_indigenous,15.5,12.40,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2012-03,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2012-03,rate_per_100k_indigenous,3.05,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2013-01,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2013-01,rate_per_100k_indigenous,2.99,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2014-02,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2014-02,rate_per_100k_indigenous,14.7,11.76,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2014-11,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2014-11,rate_per_100k_indigenous,8.82,5.88,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2015-05,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2015-05,rate_per_100k_indigenous,8.66,5.77,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2015-06,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2015-06,rate_per_100k_indigenous,14.44,11.55,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2015-09,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2015-09,rate_per_100k_indigenous,14.44,11.55,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2017-12,arf_cases_indigenous,7,6,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2017-12,rate_per_100k_indigenous,19.5,16.71,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2018-05,arf_cases_indigenous,7,6,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2018-05,rate_per_100k_indigenous,19.16,16.42,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2020-01,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2020-01,rate_per_100k_indigenous,13.2,10.56,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2021-03,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2021-03,rate_per_100k_indigenous,7.78,5.19,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2022-10,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2022-10,rate_per_100k_indigenous,10.19,7.64,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2023-11,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2023-11,rate_per_100k_indigenous,10.01,7.51,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2024-02,arf_cases_indigenous,8,7,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2024-02,rate_per_100k_indigenous,19.67,17.21,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2024-05,arf_cases_indigenous,7,6,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2024-05,rate_per_100k_indigenous,17.21,14.75,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2025-11,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R05 2025-11,rate_per_100k_indigenous,12.08,9.66,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2010-05,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2010-05,rate_per_100k_indigenous,8.01,4.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2013-03,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2013-03,rate_per_100k_indigenous,18.99,15.19,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2015-04,arf_cases_indigenous,7,6,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2015-04,rate_per_100k_indigenous,25.65,21.99,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2015-11,arf_cases_indigenous,6,5,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2015-11,rate_per_100k_indigenous,21.99,18.32,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2016-01,arf_cases_indigenous,8,7,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2016-01,rate_per_100k_indigenous,28.8,25.20,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2017-02,arf_cases_indigenous,6,5,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2017-02,rate_per_100k_indigenous,21.22,17.68,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2017-12,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2017-12,rate_per_100k_indigenous,14.14,10.61,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2024-03,arf_cases_indigenous,11,10,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2024-03,rate_per_100k_indigenous,34.33,31.21,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2024-05,arf_cases_indigenous,8,7,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R06 2024-05,rate_per_100k_indigenous,24.97,21.85,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2013-03,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2013-03,rate_per_100k_indigenous,12.09,6.04,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2013-11,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2013-11,rate_per_100k_indigenous,6.05,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2017-08,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2017-08,rate_per_100k_indigenous,11.26,5.63,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2018-07,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2018-07,rate_per_100k_indigenous,22.12,16.59,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2020-06,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2020-06,rate_per_100k_indigenous,10.67,5.33,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2024-02,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R07 2024-02,rate_per_100k_indigenous,9.94,4.97,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R08 2016-03,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R08 2016-03,rate_per_100k_indigenous,18.93,12.62,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R08 2019-02,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R08 2019-02,rate_per_100k_indigenous,17.94,11.96,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R08 2019-04,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R08 2019-04,rate_per_100k_indigenous,17.94,11.96,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R08 2025-02,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R08 2025-02,rate_per_100k_indigenous,21.49,16.12,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2010-10,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2010-10,rate_per_100k_indigenous,10.78,7.19,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2015-03,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2015-03,rate_per_100k_indigenous,9.86,6.57,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2018-12,arf_cases_indigenous,7,6,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2018-12,rate_per_100k_indigenous,21.8,18.69,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2020-05,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2020-05,rate_per_100k_indigenous,12.02,9.02,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2020-08,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2020-08,rate_per_100k_indigenous,6.01,3.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2021-03,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2021-03,rate_per_100k_indigenous,14.76,11.81,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2021-05,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2021-05,rate_per_100k_indigenous,8.86,5.91,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2021-07,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2021-07,rate_per_100k_indigenous,8.86,5.91,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2021-12,arf_cases_indigenous,5,4,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2021-12,rate_per_100k_indigenous,14.76,11.81,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2022-08,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R11 2022-08,rate_per_100k_indigenous,11.6,8.70,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R12 2020-10,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R12 2020-10,rate_per_100k_indigenous,5.5,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R12 2021-05,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R12 2021-05,rate_per_100k_indigenous,10.81,5.41,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R13 2012-06,arf_cases_indigenous,4,3,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R13 2012-06,rate_per_100k_indigenous,7.54,5.66,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R13 2014-01,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R13 2014-01,rate_per_100k_indigenous,5.46,3.64,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R13 2019-11,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R13 2019-11,rate_per_100k_indigenous,3.33,1.67,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2013-03,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2013-03,rate_per_100k_indigenous,5.15,2.58,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2013-10,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2013-10,rate_per_100k_indigenous,5.15,2.58,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2014-12,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2014-12,rate_per_100k_indigenous,2.53,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2019-03,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2019-03,rate_per_100k_indigenous,4.63,2.31,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2020-05,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2020-05,rate_per_100k_indigenous,2.27,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2025-09,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R14 2025-09,rate_per_100k_indigenous,4.16,2.08,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R15 2023-07,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R15 2023-07,rate_per_100k_indigenous,1.3,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R16 2018-07,arf_cases_indigenous,3,2,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R16 2018-07,rate_per_100k_indigenous,26.22,17.48,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R16 2022-05,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R16 2022-05,rate_per_100k_indigenous,8.14,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R16 2022-11,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R16 2022-11,rate_per_100k_indigenous,8.14,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R16 2023-07,arf_cases_indigenous,2,1,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R16 2023-07,rate_per_100k_indigenous,15.99,8.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R17 2016-10,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R17 2016-10,rate_per_100k_indigenous,2.34,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R17 2017-04,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R17 2017-04,rate_per_100k_indigenous,2.3,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R18 2023-08,arf_cases_indigenous,1,0,V2 recomputed after removing assigned status for 'Prefer not to say'
+monthly_counts,R18 2023-08,rate_per_100k_indigenous,1.38,0.00,V2 recomputed after removing assigned status for 'Prefer not to say'

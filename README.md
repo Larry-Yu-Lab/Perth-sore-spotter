@@ -5,6 +5,7 @@ Hack for Hearts 2026 (Perth AI, Curtin). A one-page view of Strep A testing, pos
 - `docs/index.html`: the dashboard (single file, works offline, open it in a browser).
 - `scripts/build_silver.py`: Silver analyses (staggered point-of-care rollout comparison, quiet-period flags, PoCT-vs-lab agreement). Run it before `build_aggregates.py`; plain Python + DuckDB.
 - `scripts/build_aggregates.py`: reads `data/*.csv`, writes suppressed aggregates (`docs/agg.json`) and rebuilds the page. Run: `pip install -r requirements.txt && python scripts/build_silver.py && python scripts/build_aggregates.py`, then `pytest -q` (11 checks on what we ship: small cells blank, no IDs in shipped files, page works offline, Silver pre-trend flat, two methods agree, guard blocks unsafe SQL).
+- `scripts/clean_data.py`: writes a cleaned copy of `data/` to `data_clean/` (raw data untouched). What was removed or changed, and why, is in `data_clean/CLEANING.md`. The dashboard scripts still read `data/`.
 - `scripts/guard.py`: read-only, aggregate-only SQL guard for a possible question-answering layer. Not wired into the dashboard, which only embeds suppressed aggregates.
 
 ## How we used the data

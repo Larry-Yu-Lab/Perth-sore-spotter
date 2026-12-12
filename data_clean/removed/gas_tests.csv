@@ -1,0 +1,16 @@
+test_id,visit_id,test_type,sample_collection_date,sample_collection_time,collected_according_to_protocol,protocol_deviation_detail,result_1,result_2_if_repeat,result_turnaround_hours,skin_sample_site,sample_sent_to_lab,lab_culture_result,removal_reason
+T000247,V000247,PoCT,2023-12-02,02:09 PM,Yes,,Strep A detected,,0.7,,Yes,Strep A detected,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T000255,V000255,PoCT,2023-12-02,04:16 PM,Yes,,Strep A not detected,,0.8,Multiple sites,No,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T003594,V003594,Laboratory culture,2023-01-15,09:30 AM,Yes,,Strep A detected,,52.0,,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T003596,V003596,Laboratory culture,2023-01-15,02:59 PM,Yes,,Strep A not detected,,106.0,,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T003957,V003957,Laboratory culture,2023-06-08,10:29 AM,Yes,,Strep A detected,,72.0,Multiple sites,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T005243,V005243,Laboratory culture,2023-04-17,11:14 AM,Yes,,Strep A not detected,,89.0,,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T005244,V005244,Laboratory culture,2023-04-17,10:16 AM,Yes,,Strep A not detected,,78.0,,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T005509,V005509,Laboratory culture,2023-12-11,08:28 AM,Yes,,Strep A not detected,,80.0,Multiple sites,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T005522,V005522,Laboratory culture,2023-12-11,10:43 AM,Yes,,Strep A not detected,,93.0,Head/Neck,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T006125,V006125,Laboratory culture,2024-02-24,01:45 PM,Yes,,Strep A not detected,,101.0,Head/Neck,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T006133,V006133,Laboratory culture,2024-02-24,03:24 PM,Yes,,Strep A detected,,101.0,Other,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T010075,V010075,Laboratory culture,2023-03-25,11:51 AM,Yes,,Strep A not detected,,74.0,,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T010091,V010091,Laboratory culture,2023-03-25,10:56 AM,Yes,,Strep A not detected,,91.0,Lower limb,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T012478,V012478,Laboratory culture,2023-11-21,02:13 PM,Yes,,Strep A detected,,96.0,Upper limb,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+T012480,V012480,Laboratory culture,2023-11-21,03:54 PM,Yes,,Strep A detected,,89.0,,Yes,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right

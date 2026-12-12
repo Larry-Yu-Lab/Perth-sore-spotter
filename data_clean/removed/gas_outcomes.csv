@@ -1,0 +1,16 @@
+outcome_id,visit_id,follow_up_completed,repeat_poct_performed,adverse_event_reported,adverse_event_log_completed,comments,removal_reason
+O000247,V000247,No,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O000255,V000255,No,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O003594,V003594,No,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O003596,V003596,No,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O003957,V003957,Yes,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O005243,V005243,No,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O005244,V005244,No,No,No,,Moved to another community,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O005509,V005509,No,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O005522,V005522,Yes,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O006125,V006125,No,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O006133,V006133,Yes,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O010075,V010075,Yes,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O010091,V010091,No,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O012478,V012478,Yes,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+O012480,V012480,Yes,No,No,,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right

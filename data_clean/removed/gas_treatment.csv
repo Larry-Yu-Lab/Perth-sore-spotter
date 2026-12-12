@@ -1,0 +1,16 @@
+treatment_id,visit_id,treatment_date,treated_for_gas_skin_infection,treatment_administered,other_treatment_detail,treatment_comments,referred_for_follow_up,days_to_treatment,removal_reason
+R000247,V000247,2023-12-02,Yes,Bicillin (BPG) injection,,,No,0,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R000255,V000255,2023-12-02,Yes,Other oral antibiotic,Wound care and dressing only,,Yes,0,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R003594,V003594,,No,,,,No,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R003596,V003596,2023-01-15,Yes,Other oral antibiotic,Amoxicillin oral,,Yes,0,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R003957,V003957,2023-06-08,Yes,Bicillin (BPG) injection,,,Yes,0,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R005243,V005243,,No,,,,No,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R005244,V005244,,No,,,,No,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R005509,V005509,,No,,,,No,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R005522,V005522,2023-12-11,Yes,Bicillin (BPG) injection,,,Yes,0,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R006125,V006125,,No,,,,No,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R006133,V006133,2024-02-29,Yes,Oral trimethoprim sulfamethoxazole antibiotics,,,Yes,5,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R010075,V010075,2023-03-25,Yes,Other oral antibiotic,Phenoxymethylpenicillin oral,,Yes,0,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R010091,V010091,,No,,,,No,,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R012478,V012478,2023-11-27,Yes,Other treatment,Cefalexin oral,,Yes,6,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
+R012480,V012480,2023-11-26,Yes,Other oral antibiotic,Topical mupirocin,Family members also reviewed,Yes,5,R2 same participant and date as another visit record with conflicting details; cannot tell which is right
