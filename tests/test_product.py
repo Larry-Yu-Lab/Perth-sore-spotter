@@ -1,0 +1,48 @@
+"""Checks on what we actually ship: the dashboard data, the Silver result, and the guard. Run: pytest -q"""
+import json, pathlib, re, sys
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import guard
+agg = json.loads((ROOT / "docs" / "agg.json").read_text()); sil = json.loads((ROOT / "docs" / "silver.json").read_text())
+html = (ROOT / "docs" / "index.html").read_text()
+K = agg["meta"]["k"]
+# row layout after the key columns: n_tests,n_valid,n_pos,positivity,ci,n_unresolved,med_days,med_tat
+def tail(r): return r[len(r) - 8:]
+
+def test_small_cells_are_blank_everywhere():
+    for key in ("region_month_method", "community_quarter_method", "overall_method"):
+        for r in agg[key]:
+            n_tests, n_valid, n_pos, pos, ci, _, med, tat = tail(r)
+            if n_valid is None: assert n_tests is None and n_pos is None and pos is None and ci is None and tat is None, r
+            else: assert n_valid >= K, r
+def test_no_person_or_visit_ids_in_shipped_files():
+    blob = (ROOT / "docs" / "agg.json").read_text() + (ROOT / "docs" / "silver.json").read_text()
+    assert not re.search(r"\b(P\d{5}|G\d{5}|V\d{6}|T\d{6}|S\d{6})\b", blob)
+def test_page_is_self_contained():
+    assert not re.search(r"(src|href)=[\"']https?://", html), "page must work offline with no external requests"
+def test_communities_listed_alphabetically_not_ranked():
+    names = [c["name"] for c in agg["communities"]]; assert names == sorted(names)
+def test_silver_has_flat_pre_period_and_a_step_at_start():
+    ev = {e[0]: e for e in sil["stagger"]["treated_within_1_day"]["event"]}
+    assert all(abs(ev[b][1]) < 0.1 for b in (-4, -3, -2, -1)), "pre-start points should sit near zero"
+    assert ev[0][1] > 0.3 and ev[0][2] > 0
+def test_two_methods_agree():
+    a = sil["stagger"]["treated_within_1_day"]["pooled"][0]; b = sil["stagger"]["robustness_fixed_effects"]["treated_within_1_day"][0]
+    assert abs(a - b) < 0.05
+def test_page_states_its_limits():
+    for phrase in ("not proof", "does not diagnose", "does not rank", "Synthetic data"): assert phrase.lower() in html.lower() or phrase in html
+    assert "reduce ARF" not in html.replace("reduces ARF or RHD cannot", "")
+def test_guard_blocks_person_level_and_star_and_files():
+    bad = ["SELECT * FROM gas_visits", "SELECT participant_id FROM gas_visits", "SELECT date_of_birth, count(*) AS n FROM gas_participants GROUP BY 1",
+           "SELECT * FROM read_csv('/etc/passwd')", "DROP TABLE gas_tests", "SELECT site FROM secrets", "SELECT community_id FROM gas_visits"]
+    for b in bad:
+        try: guard.validate_sql(b); raise AssertionError(f"allowed: {b}")
+        except guard.GuardError: pass
+def test_guard_allows_aggregates():
+    guard.validate_sql("SELECT community_id, count(*) AS n FROM gas_visits GROUP BY 1")
+def test_guard_scope_refusals():
+    for q in ("Which community is the worst performer?", "Should we treat patient P00001?", "Rank the communities"):
+        try: guard.scope_gate(q); raise AssertionError(q)
+        except guard.GuardError: pass
+def test_suppress_blanks_counts_and_rates():
+    rows, n = guard.suppress(["g", "n", "positivity"], [("a", 3, .3), ("b", 9, .5)]); assert rows[0][1:] == [None, None] and n == 1

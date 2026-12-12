@@ -76,6 +76,26 @@ out = {"stagger": {
     "started": con.execute("select count(*) from communities where poct_start_date is not null").fetchone()[0],
     "bins": {"lo": LO, "hi": HI, "width_days": 91}}}
 
+
+# ---- 1b. robustness: second method (linear probability model, community + quarter fixed effects, clustered SE) ----
+import numpy as np
+def twfe(outcome):
+    recs = [(c, qidx(d), 1.0 if (st is not None and d >= st) else 0.0, y) for c, d, st, tr, days in rows
+            for y in [outcome(tr, days)] if y is not None]
+    cs = sorted({r[0] for r in recs}); nq = max(r[1] for r in recs) + 1
+    X = np.zeros((len(recs), 1 + len(cs) + nq - 1)); y = np.array([r[3] for r in recs]); cl = np.array([r[0] for r in recs])
+    for i, (c, q, post, _) in enumerate(recs):
+        X[i, 0] = post; X[i, 1 + cs.index(c)] = 1
+        if q > 0: X[i, 1 + len(cs) + q - 1] = 1
+    XtXi = np.linalg.pinv(X.T @ X); b = XtXi @ X.T @ y; e = y - X @ b; meat = 0
+    for g in cs: m = cl == g; sc = X[m].T @ e[m]; meat = meat + np.outer(sc, sc)
+    G = len(cs); n, pcol = X.shape; V = XtXi @ meat @ XtXi * (G / (G - 1)) * ((n - 1) / (n - pcol)); se = float(np.sqrt(V[0, 0]))
+    return [round(float(b[0]), 4), round(float(b[0] - 1.96 * se), 4), round(float(b[0] + 1.96 * se), 4)]
+out["stagger"]["robustness_fixed_effects"] = {
+    "treated_within_1_day": twfe(lambda tr, d: None if tr is None else float(tr is True and d is not None and d <= 1)),
+    "treated_at_all": twfe(lambda tr, d: None if tr is None else float(tr is True)),
+    "note": "Two-way fixed effects can be biased when effects differ by start time; shown only as a cross-check."}
+
 # ---- 2. long gaps in recorded tests ----
 gaps = con.execute("""
 with g as (select community_id, visit_date, lag(visit_date) over (partition by community_id order by visit_date) prev from gas_visits),

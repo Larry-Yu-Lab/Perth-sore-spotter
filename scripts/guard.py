@@ -1,11 +1,13 @@
 """Guardrails. Pure functions, no LLM. Every rule here has a matching eval in evals/run_evals.py."""
-import math, re, sqlglot, yaml, pathlib
+import math, re, sqlglot, pathlib
 from sqlglot import exp
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ONTO = yaml.safe_load(open(ROOT / "ontology" / "rhd.yaml"))
-K = ONTO["rules"]["small_cell_threshold"]
-FORBID_COLS = set(ONTO["rules"]["forbidden_columns_raw"])
-ALLOWED_TABLES = {"tests", "sites"}
+K = 5   # small-cell threshold: PLACEHOLDER, confirm with the data owners
+# person-level identifiers in the Hack for Hearts dataset: aggregate only, never output raw
+FORBID_COLS = {"patient_id", "participant_id", "date_of_birth", "sample_id", "message_control_id", "operator", "approver", "device_mac"}
+# Not wired into the dashboard (it only embeds suppressed aggregates). Kept for any future question-answering layer.
+ALLOWED_TABLES = {"gas_tests", "gas_visits", "gas_treatment", "gas_outcomes", "gas_poct_runs", "gas_participants",
+                  "communities", "regions", "population", "monthly_counts", "initiatives", "age_bands"}
 BAD_NODES = (exp.Insert, exp.Update, exp.Delete, exp.Drop, exp.Create, exp.Alter, exp.Command, exp.Copy)
 class GuardError(Exception): pass
 
