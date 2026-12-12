@@ -1,0 +1,21 @@
+region_id,jurisdiction,health_region,remoteness,lat,lon,pop_indigenous,pop_total
+R01,NT,NT Region A,Very Remote,-12.46,130.84,61120,174920
+R02,NT,NT Region B,Very Remote,-12.18,136.78,18400,22300
+R03,NT,NT Region C,Very Remote,-14.47,132.26,20480,28580
+R04,NT,NT Region D,Very Remote,-19.65,134.19,8320,10520
+R05,NT,NT Region E,Remote,-23.7,133.88,31680,59180
+R06,WA,WA Region A,Very Remote,-17.96,122.24,24960,46260
+R07,WA,WA Region B,Remote,-20.31,118.6,15680,66880
+R08,WA,WA Region C,Remote,-30.75,121.47,14240,61340
+R09,WA,WA Region D,Outer Regional,-28.78,114.61,12160,67560
+R10,WA,Perth Metro,Major City,-31.95,115.86,70400,2126400
+R11,QLD,QLD Region A,Very Remote,-10.58,142.22,27840,37240
+R12,QLD,QLD Region B,Remote,-20.73,139.49,15200,37700
+R13,QLD,QLD Region C,Outer Regional,-16.92,145.77,51200,279200
+R14,QLD,QLD Region D,Outer Regional,-19.26,146.82,36800,263800
+R15,QLD,Brisbane Metro,Major City,-27.47,153.03,60800,1222800
+R16,SA,SA Region A,Very Remote,-26.48,132.04,9920,17720
+R17,SA,Adelaide Metro,Major City,-34.93,138.6,38400,1414400
+R18,NSW,NSW Region A,Inner Regional,-32.25,148.6,57600,301600
+R19,NSW,NSW Region B,Remote,-31.95,141.47,6240,32340
+R20,NSW,Sydney Metro,Major City,-33.87,151.21,115200,5243200

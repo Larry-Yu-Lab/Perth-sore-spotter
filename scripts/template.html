@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perth Sore Spotter: Strep A testing at a glance (synthetic data)</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#16221f;--mute:#566561;--line:#d3dcd8;--a:#0f5c4d;--b:#b45309;--warn:#fff3d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1815;--card:#17241f;--ink:#e8f1ee;--mute:#9bb0aa;--line:#2c3f39;--a:#4fc2a8;--b:#f0b04a;--warn:#33270f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}h1{font-size:24px;margin:0}h2{font-size:18px;margin:0 0 6px}
+.sub{color:var(--mute);margin:2px 0 12px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.big{font-size:28px;font-weight:700}
+.note{background:var(--warn);border-left:5px solid var(--b);padding:8px 12px;border-radius:8px;font-size:14px}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.mute{color:var(--mute)}.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:middle}
+.tblw{overflow-x:auto}svg text{fill:var(--mute);font-size:11px}small{color:var(--mute)}
+</style></head><body><main>
+<h1>Perth Sore Spotter</h1>
+<p class="sub">Strep A testing, positivity and time to treatment. <b>Synthetic data</b>: made up by a script, no real people or places.</p>
+<div class="note" id="top"></div>
+<h2 style="margin-top:16px">At a glance</h2><div class="grid" id="cards"></div>
+<div class="card"><h2>What this says</h2><div id="readout"></div></div>
+<div class="card"><h2>Positivity over time</h2>
+ <label>Region <select id="reg"></select></label>
+ <div id="chart"></div><small>Share of valid tests that detected Strep A, by month. Line = estimate, shaded = 95% interval. Months with fewer than 5 valid tests are not drawn. Positivity describes people who were tested, not how common infection is in the community.</small></div>
+<div class="card"><h2>Community detail</h2>
+ <label>Community (alphabetical) <select id="com"></select></label>
+ <div class="tblw" id="ctab"></div><small>Quarterly. "hidden" means fewer than 5 valid tests: too few to show safely or to read anything into. No ranking of communities is made or implied.</small></div>
+<div class="card"><h2>Can we trust it? Data checks</h2><div id="dq"></div></div>
+<div class="card"><h2>What this does not show</h2><ul>
+<li>It does not show that point-of-care testing caused faster treatment: the two testing methods are used in different places and times, so groups differ for other reasons. A fair before/after comparison is the next step.</li>
+<li>It does not diagnose, triage or advise on any person's treatment, and it does not rank or score communities.</li>
+<li>Untreated positives and treated negatives are shown as counts only. Treating on clinical suspicion can be right.</li>
+<li>Real community data belongs to those communities. Anything built on real data needs their approval first.</li></ul>
+<p><b>Who says yes:</b> a clinic or program manager reads this; a clinician decides anything about care; community data owners approve before it leaves the service.</p></div>
+<p class="mute"><small>Data: Hack for Hearts synthetic dataset, Interfuze, CC BY-NC 4.0. Tests grouped by sample date.</small></p>
+<script>
+const D=__DATA__;const $=i=>document.getElementById(i);const P=v=>v==null?"hidden":(v*100).toFixed(0)+"%";
+const M=D.overall_method.reduce((o,r)=>(o[r[0]]=r,o),{});const PO=M["PoCT"],LA=M["Laboratory culture"];
+// row layout: key..., n_tests,n_valid,n_pos,positivity,ci,n_unresolved,med_days,med_tat
+const f=(r,k)=>r[r.length-8+D.meta.cols.indexOf(k)];
+$("top").textContent="Prototype for a health service manager. "+D.meta.note;
+const card=(t,v,s)=>`<div class="card"><small>${t}</small><div class="big">${v}</div><small>${s}</small></div>`;
+const hrs=h=>h<1.5?Math.round(h*60)+" min":Math.round(h)+" h";
+$("cards").innerHTML=card("Median time to result: point-of-care",hrs(f(PO,"med_tat_hours")),"n = "+PO[1]+" tests")+
+ card("Median time to result: lab culture",hrs(f(LA,"med_tat_hours")),"n = "+LA[1]+" tests")+
+ card("Median days to treatment: point-of-care",f(PO,"med_days_to_treatment")+" days","among treated positives")+
+ card("Median days to treatment: lab culture",f(LA,"med_days_to_treatment")+" days","among treated positives");
+const ci=r=>{const c=f(r,"ci");return c?`${P(c[0])} to ${P(c[1])}`:""};
+const dq=D.dq;const inv=dq.invalid_first_run_by_method.find(x=>x[0]=="PoCT");
+$("readout").innerHTML=`<p>Across the synthetic program, point-of-care tests gave a result in about <b>${hrs(f(PO,"med_tat_hours"))}</b> compared with about <b>${hrs(f(LA,"med_tat_hours"))}</b> for lab culture, and positives were treated a median of <b>${f(PO,"med_days_to_treatment")}</b> days after the visit compared with <b>${f(LA,"med_days_to_treatment")}</b>. This is a difference between two testing methods used in different places and times. It does not by itself show that point-of-care testing caused faster treatment.</p>
+<p>Positivity was <b>${P(f(PO,"positivity"))}</b> for point-of-care (95% interval ${ci(PO)}) and <b>${P(f(LA,"positivity"))}</b> for lab culture (${ci(LA)}). Positivity reflects who was tested, so it should not be read as how common Strep A is.</p>
+<p>${inv[1]} of ${inv[2]} point-of-care tests (${(inv[1]/inv[2]*100).toFixed(1)}%) needed a repeat because the first run was invalid, indeterminate or aborted. Results here use the repeat when there is one.</p>`;
+const withData=new Set(D.region_month_method.map(x=>x[0]));const regs=Object.entries(D.regions).filter(([i])=>withData.has(i)).sort((a,b)=>a[1].localeCompare(b[1]));
+$("reg").innerHTML=regs.map(([i,n])=>`<option value="${i}">${n}</option>`).join("");
+const COL={"PoCT":"#0f5c4d","Laboratory culture":"#b45309"};
+function chart(){const r=$("reg").value;const rows=D.region_month_method.filter(x=>x[0]==r);
+ const months=[...new Set(D.region_month_method.map(x=>x[1]))].sort();const W=900,H=260,L=40,B=26,T=10;
+ const X=m=>L+(months.indexOf(m)/(months.length-1))*(W-L-10),Y=p=>T+(1-p)*(H-T-B);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Positivity by month">`;
+ for(let p=0;p<=1;p+=.25)s+=`<line x1="${L}" x2="${W-10}" y1="${Y(p)}" y2="${Y(p)}" stroke="currentColor" opacity=".12"/><text x="4" y="${Y(p)+4}">${p*100}%</text>`;
+ months.filter((_,i)=>i%6==0).forEach(m=>s+=`<text x="${X(m)-14}" y="${H-8}">${m.slice(0,7)}</text>`);
+ for(const t of ["PoCT","Laboratory culture"]){const pts=rows.filter(x=>x[2]==t&&x[6]!=null);if(!pts.length)continue;
+  const lo=pts.map(x=>`${X(x[1])},${Y(x[7][0])}`),hi=pts.map(x=>`${X(x[1])},${Y(x[7][1])}`).reverse();
+  s+=`<polygon points="${lo.concat(hi).join(" ")}" fill="${COL[t]}" opacity=".12"/><polyline fill="none" stroke="${COL[t]}" stroke-width="2" points="${pts.map(x=>`${X(x[1])},${Y(x[6])}`).join(" ")}"/>`;}
+ $("chart").innerHTML=s+`</svg><div><span class="lg" style="background:${COL.PoCT}"></span>Point-of-care<span class="lg" style="background:${COL["Laboratory culture"]}"></span>Lab culture</div>`}
+$("reg").onchange=chart;chart();
+const cWith=new Set(D.community_quarter_method.map(x=>x[0]));const cs=D.communities.filter(c=>cWith.has(c.id));$("com").innerHTML=cs.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+function ctab(){const id=$("com").value,c=cs.find(x=>x.id==id);const rows=D.community_quarter_method.filter(x=>x[0]==id);
+ const qs=[...new Set(rows.map(x=>x[1]))].sort();
+ $("ctab").innerHTML=`<p class="mute">${c.remoteness} · ${D.regions[c.region]} · ${c.poct_start?"point-of-care testing from "+c.poct_start:"lab culture only in this data"}</p><table><tr><th>Quarter</th><th>Method</th><th>Tests</th><th>Valid</th><th>Positivity (95%)</th><th>Median days to treat</th></tr>`+
+ rows.map(x=>`<tr><td>${x[1].slice(0,7)}</td><td>${x[2]=="PoCT"?"Point-of-care":"Lab"}</td><td>${x[3]??"hidden"}</td><td>${x[4]??"hidden"}</td><td>${x[6]==null?"hidden":P(x[6])+" ("+P(x[7][0])+" to "+P(x[7][1])+")"}</td><td>${x[9]??"–"}</td></tr>`).join("")+"</table>"}
+$("com").onchange=ctab;ctab();
+$("dq").innerHTML=`<ul><li><b>Repeats and invalids:</b> ${inv[1]} point-of-care first runs were invalid, indeterminate or aborted. We use the repeat result; ${dq.unresolved} tests had no usable result even after the repeat and lab fallback.</li>
+<li><b>Sample handling:</b> ${dq.protocol_deviation[0]} of ${dq.protocol_deviation[1]} tests (${(dq.protocol_deviation[0]/dq.protocol_deviation[1]*100).toFixed(1)}%) were not collected according to protocol. They are kept in the counts, flagged here.</li>
+<li><b>Treatment records:</b> ${dq.pos_untreated[0]} of ${dq.pos_untreated[1]} positive tests have no treatment recorded. Descriptive only: it may be missing data, referral or a documented reason.</li>
+<li><b>Inconsistencies:</b> ${dq.visits_poct_flag_mismatch} visits where the point-of-care availability flag disagrees with the community's start date, and ${dq.duplicate_visit_rows} participant-days with more than one visit row. Not removed; reported.</li></ul>`;
+</script></main></body></html>

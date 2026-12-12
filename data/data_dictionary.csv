@@ -1,0 +1,168 @@
+table,column,type,description,allowed_values,blank_pct
+regions.csv,region_id,text,Health region identifier (joins to regions.csv),,0.0
+regions.csv,jurisdiction,text,State or territory,NSW | NT | QLD | SA | WA,0.0
+regions.csv,health_region,text,Neutral region label (rates and programs are invented; do not read as a real region),,0.0
+regions.csv,remoteness,text,ABS remoteness category,Inner Regional | Major City | Outer Regional | Remote | Very Remote,0.0
+regions.csv,lat,decimal,"Latitude (approximate, for mapping)",,0.0
+regions.csv,lon,decimal,"Longitude (approximate, for mapping)",,0.0
+regions.csv,pop_indigenous,integer,Indigenous population (base year),,0.0
+regions.csv,pop_total,integer,Total population (base year),,0.0
+communities.csv,community_id,text,Community identifier (joins to communities.csv),,0.0
+communities.csv,community_name,text,Community name (invented),,0.0
+communities.csv,clinic_name,text,Clinic serving the community (invented),,0.0
+communities.csv,region_id,text,Health region identifier (joins to regions.csv),,0.0
+communities.csv,remoteness,text,ABS remoteness category,Inner Regional | Major City | Outer Regional | Remote | Very Remote,0.0
+communities.csv,lat,decimal,"Latitude (approximate, for mapping)",,0.0
+communities.csv,lon,decimal,"Longitude (approximate, for mapping)",,0.0
+communities.csv,population,integer,Population count (communities: Indigenous population served),,0.0
+communities.csv,in_gas_trial,text,Community takes part in the (synthetic) Strep A testing program,No | Yes,0.0
+communities.csv,poct_start_date,date (YYYY-MM-DD),Date point-of-care testing started in the community (blank = lab testing only),,35.6
+population.csv,region_id,text,Health region identifier (joins to regions.csv),,0.0
+population.csv,year,integer,Calendar year,,0.0
+population.csv,age_band,text,Age band label,0-4 | 15-24 | 25-34 | 35-44 | 45+ | 5-14,0.0
+population.csv,age_min,integer,Youngest age in band,,0.0
+population.csv,age_max,integer,Oldest age in band (blank = open ended),,16.7
+population.csv,indigenous_status,text,Indigenous status,Indigenous | Non-Indigenous,0.0
+population.csv,population,integer,Population count (communities: Indigenous population served),,0.0
+age_bands.csv,age_band,text,Age band label,0-4 | 15-24 | 25-34 | 35-44 | 45+ | 5-14,0.0
+age_bands.csv,age_min,integer,Youngest age in band,,0.0
+age_bands.csv,age_max,integer,Oldest age in band (blank = open ended),,16.7
+patients.csv,patient_id,text,Register patient identifier (joins across register tables and gas_participants),,0.0
+patients.csv,sex,text,Sex,Female | Male,0.0
+patients.csv,date_of_birth,text,Date of birth,,0.0
+patients.csv,birth_year,integer,Year of birth,,0.0
+patients.csv,indigenous_status,text,Indigenous status,Indigenous | Non-Indigenous,0.0
+patients.csv,indigenous_status_detail,text,"Indigenous status (detailed, as on trial form)",Aboriginal | Both Aboriginal and Torres Strait Islander | Neither Aboriginal or Torres Strait Islander | Prefer not to say | Torres Strait Islander,0.0
+patients.csv,region_id,text,Health region identifier (joins to regions.csv),,0.0
+patients.csv,community_id,text,Community identifier (joins to communities.csv),,0.0
+patients.csv,register_entry_date,date (YYYY-MM-DD),Date added to the ARF/RHD register,,0.0
+patients.csv,death_date,date (YYYY-MM-DD),Date of death (blank = alive),,97.2
+patients.csv,current_priority,integer,"Current RHD priority: 1 severe, 2 moderate, 3 mild, 4 ARF history without RHD",,0.0
+arf_episodes.csv,episode_id,text,ARF episode identifier,,0.0
+arf_episodes.csv,patient_id,text,Register patient identifier (joins across register tables and gas_participants),,0.0
+arf_episodes.csv,onset_date,date (YYYY-MM-DD),Date of ARF onset,,0.0
+arf_episodes.csv,diagnosis_certainty,text,ARF diagnosis confirmation status,Definite | Possible | Probable,1.9
+arf_episodes.csv,episode_type,text,First known or recurrent episode,First | Recurrent,0.0
+arf_episodes.csv,age_at_onset,integer,Age in years at onset,,0.0
+arf_episodes.csv,carditis,text,Heart involvement recorded,No | Yes,0.0
+arf_episodes.csv,polyarthritis,text,Polyarthritis recorded,No | Yes,0.0
+arf_episodes.csv,chorea,text,Sydenham chorea recorded,No | Yes,0.0
+arf_episodes.csv,preceding_gas_visit_id,text,Strep A program visit 2-6 weeks before this ARF episode (joins to gas_visits.csv),,99.4
+rhd_diagnoses.csv,rhd_id,text,RHD diagnosis identifier,,0.0
+rhd_diagnoses.csv,patient_id,text,Register patient identifier (joins across register tables and gas_participants),,0.0
+rhd_diagnoses.csv,diagnosis_date,date (YYYY-MM-DD),Date of RHD diagnosis,,0.0
+rhd_diagnoses.csv,severity_at_diagnosis,text,RHD severity at diagnosis,Mild | Moderate | Severe,0.0
+rhd_diagnoses.csv,priority_at_diagnosis,integer,RHD priority at diagnosis,,0.0
+rhd_diagnoses.csv,previous_arf,text,Person had a recorded ARF episode before RHD,No | Yes,0.0
+prophylaxis_doses.csv,dose_id,text,Injection dose identifier,,0.0
+prophylaxis_doses.csv,patient_id,text,Register patient identifier (joins across register tables and gas_participants),,0.0
+prophylaxis_doses.csv,scheduled_date,date (YYYY-MM-DD),Date the BPG injection was due,,0.0
+prophylaxis_doses.csv,given_date,date (YYYY-MM-DD),Date given (blank = missed),,43.1
+prophylaxis_doses.csv,status,text,"Given on time (within 7 days), Given Late, or Missed",Given | Given Late | Missed,0.0
+prophylaxis_doses.csv,interval_days,integer,Prescribed interval between injections,,0.0
+echocardiograms.csv,echo_id,text,Echocardiogram identifier,,0.0
+echocardiograms.csv,patient_id,text,Register patient identifier (joins across register tables and gas_participants),,0.0
+echocardiograms.csv,echo_date,date (YYYY-MM-DD),Date of echocardiogram,,0.0
+echocardiograms.csv,severity_finding,text,RHD severity on echo,Mild | Moderate | Severe,2.9
+echocardiograms.csv,priority,integer,RHD priority from echo,,2.9
+surgery.csv,surgery_id,text,Surgery identifier,,0.0
+surgery.csv,patient_id,text,Register patient identifier (joins across register tables and gas_participants),,0.0
+surgery.csv,surgery_date,date (YYYY-MM-DD),Date of surgery,,0.0
+surgery.csv,procedure_type,text,Valve procedure,Aortic valve replacement | Double valve replacement | Mitral valve repair | Mitral valve replacement,0.0
+surgery.csv,age_at_surgery,integer,Age in years at surgery,,0.0
+initiatives.csv,initiative_id,text,Initiative identifier,,0.0
+initiatives.csv,name,text,Initiative name,Clinic recall system upgrade | Community prevention program | Outreach injection nurses | Remote housing upgrade | Reporting change (notification starts) | Skin sore screening program,0.0
+initiatives.csv,type,text,Initiative type,Primary prevention | Reporting | Secondary prophylaxis | Social determinant,0.0
+initiatives.csv,region_ids,text,Regions covered (semicolon separated),R01;R02 | R05 | R06 | R06;R07;R08;R09;R10 | R11;R12 | R16,0.0
+initiatives.csv,start_date,date (YYYY-MM-DD),Start date,,0.0
+initiatives.csv,end_date,date (YYYY-MM-DD),End date (blank = ongoing),,83.3
+initiatives.csv,effect_on,text,What the initiative aims to change,adherence | incidence | reporting,0.0
+gas_participants.csv,participant_id,text,Strep A program participant identifier,,0.0
+gas_participants.csv,sex,text,Sex,Female | Male,0.0
+gas_participants.csv,date_of_birth,text,Date of birth,,0.0
+gas_participants.csv,indigenous_status,text,Indigenous status,Aboriginal | Both Aboriginal and Torres Strait Islander | Neither Aboriginal or Torres Strait Islander | Prefer not to say | Torres Strait Islander,0.0
+gas_participants.csv,community_of_residence,text,Community where the participant lives,,0.0
+gas_participants.csv,community_currently_staying_in,text,Community where the participant is currently staying,,0.0
+gas_participants.csv,consent_date,date (YYYY-MM-DD),Date consent obtained (first visit),,0.0
+gas_participants.csv,patient_id,text,Register patient identifier (joins across register tables and gas_participants),,95.7
+gas_visits.csv,visit_id,text,Strep A program visit identifier,,0.0
+gas_visits.csv,participant_id,text,Strep A program participant identifier,,0.0
+gas_visits.csv,community_id,text,Community identifier (joins to communities.csv),,0.0
+gas_visits.csv,clinic_where_tested,text,Clinic where tested,,0.0
+gas_visits.csv,visit_date,date (YYYY-MM-DD),Date of clinic presentation,,0.0
+gas_visits.csv,recruitment_source,text,How the participant was recruited,Community Outreach activity | Community Screening activity | Follow up visit | Other (Please specify) | Research visit | Routine clinical presentation,0.0
+gas_visits.csv,recruitment_source_other,text,Recruitment source if Other,School holiday program,97.9
+gas_visits.csv,diagnosis,text,Diagnosis at visit,Acute Rheumatic Fever (ARF) | GAS Pharyngitis | GAS impetigo | Rheumatic Heart Disease (RHD),0.0
+gas_visits.csv,skin_sores_present,text,Skin sores present,No | Yes,0.0
+gas_visits.csv,number_of_lesions,integer,Number of skin lesions,,32.4
+gas_visits.csv,other_symptoms,text,Other symptoms (semicolon separated),,0.0
+gas_visits.csv,skin_infection_previous_14_days,text,Skin infection diagnosed in previous 14 days,No | Unknown | Yes,0.0
+gas_visits.csv,abx_for_impetigo_previous_14_days,text,Antibiotics given for impetigo in previous 14 days,No | Unknown | Yes,0.0
+gas_visits.csv,eligible_for_poct_trial,text,Client eligible for a Strep A test (No = no test row),No | Yes,0.0
+gas_visits.csv,poct_available,text,PoCT available at the clinic on the visit date,No | Yes,0.0
+gas_tests.csv,test_id,text,Test identifier,,0.0
+gas_tests.csv,visit_id,text,Strep A program visit identifier,,0.0
+gas_tests.csv,test_type,text,PoCT or laboratory culture,Laboratory culture | PoCT,0.0
+gas_tests.csv,sample_collection_date,date (YYYY-MM-DD),Date sample collected,,0.0
+gas_tests.csv,sample_collection_time,text,Time sample collected (12 hour),,0.0
+gas_tests.csv,collected_according_to_protocol,text,Sample collected according to protocol,No | Yes,0.0
+gas_tests.csv,protocol_deviation_detail,text,How collection differed from protocol,Collected by untrained staff member | Insufficient sample volume | Lesion cleaned before swabbing | Sample delayed more than 2 hours before testing | Swab stored at incorrect temperature | Swab taken from dry lesion,94.4
+gas_tests.csv,result_1,text,First result (PoCT: analyser result; lab: culture result),Assay Invalid. Repeat Assay. | Error Assay Aborted. | Strep A Indeterminate. Repeat Assay. | Strep A detected | Strep A not detected,0.0
+gas_tests.csv,result_2_if_repeat,text,Repeat result if required,Assay Invalid. Repeat Assay. | Strep A detected | Strep A not detected,97.6
+gas_tests.csv,result_turnaround_hours,decimal,Hours from sample to result,,0.0
+gas_tests.csv,skin_sample_site,text,Body area of skin sample,Head/Neck | Lower limb | Multiple sites | Other | Torso | Upper limb,32.9
+gas_tests.csv,sample_sent_to_lab,text,Sample sent to the pathology lab for culture,No | Yes,0.0
+gas_tests.csv,lab_culture_result,text,Lab culture result for a PoCT sample also sent to the lab (reference test; blank if not sent or lab-only test),Strep A detected | Strep A not detected,84.1
+gas_treatment.csv,treatment_id,text,Treatment record identifier,,0.0
+gas_treatment.csv,visit_id,text,Strep A program visit identifier,,0.0
+gas_treatment.csv,treatment_date,date (YYYY-MM-DD),Date treated,,53.5
+gas_treatment.csv,treated_for_gas_skin_infection,text,Treated for GAS infection,No | Yes,0.0
+gas_treatment.csv,treatment_administered,text,Treatment given,Bicillin (BPG) injection | Oral trimethoprim sulfamethoxazole antibiotics | Other oral antibiotic | Other treatment,53.5
+gas_treatment.csv,other_treatment_detail,text,Detail if other treatment,Amoxicillin oral | Cefalexin oral | Phenoxymethylpenicillin oral | Topical mupirocin | Wound care and dressing only,91.5
+gas_treatment.csv,treatment_comments,text,Treatment comments,Carer given written information | Education on skin hygiene provided | Family members also reviewed | Interpreter used | Second dose planned at follow up,92.8
+gas_treatment.csv,referred_for_follow_up,text,Referred for follow up,No | Yes,0.0
+gas_treatment.csv,days_to_treatment,integer,Days from visit to treatment,,53.5
+gas_outcomes.csv,outcome_id,text,Outcome record identifier,,0.0
+gas_outcomes.csv,visit_id,text,Strep A program visit identifier,,0.0
+gas_outcomes.csv,follow_up_completed,text,Follow up completed,No | Yes,0.0
+gas_outcomes.csv,repeat_poct_performed,text,Repeat PoCT performed,No | Yes,0.0
+gas_outcomes.csv,adverse_event_reported,text,Adverse event reported,No | Yes,0.0
+gas_outcomes.csv,adverse_event_log_completed,text,Adverse event log completed,No | Yes,99.3
+gas_outcomes.csv,comments,text,Comments,"Family declined repeat swab | Moved to another community | Not located at follow up | Ongoing sores, referred to GP | Sores healing well",91.9
+gas_poct_runs.csv,run_id,text,PoCT instrument run identifier,,0.0
+gas_poct_runs.csv,test_id,text,Test identifier,,0.0
+gas_poct_runs.csv,visit_id,text,Strep A program visit identifier,,0.0
+gas_poct_runs.csv,run_sequence,integer,"1 = first run on the sample, 2 = repeat",,0.0
+gas_poct_runs.csv,message_control_id,text,"HL7 message ID (MSH-10, UUID v4)",,0.0
+gas_poct_runs.csv,sample_id,text,Sample / order ID sent by the analyser (PID-3),,0.0
+gas_poct_runs.csv,assay,text,Assay requested (OBR-4),Liat Strep A Assay,0.0
+gas_poct_runs.csv,observation_id,text,Target and assay short name (OBX-3); Unknown Target if aborted,,0.0
+gas_poct_runs.csv,interpretation,text,Analyser result (OBX-5),Aborted | Detected | Indeterminate | Invalid | Not Detected,0.0
+gas_poct_runs.csv,ct_value,decimal,Threshold cycle for a Detected result (lower = more bacteria); blank otherwise,,59.3
+gas_poct_runs.csv,abort_reason,text,Why the run was aborted (NTE-3),Aborted by Script | Aborted by System | Aborted by User,99.0
+gas_poct_runs.csv,run_number,integer,Run counter on the device,,0.0
+gas_poct_runs.csv,device_serial,text,Analyser serial number,,0.0
+gas_poct_runs.csv,software_version,text,Analyser software version at the time of the run,3.4.0.1219 | 3.5.0.1342 | 4.0.0.1052,0.0
+gas_poct_runs.csv,tube_id,text,Assay tube ID,,0.0
+gas_poct_runs.csv,tube_lot,text,Assay tube lot,23121C | 23225B | 23331B | 24044C | 24126C | 24189A | 24324A | 25071A | 25128C | 25240C,0.0
+gas_poct_runs.csv,tube_expiry,text,Assay tube expiry date,2024-09-30 | 2024-11-30 | 2025-01-31 | 2025-07-31 | 2025-09-30 | 2025-10-31 | 2026-03-31 | 2026-06-30 | 2026-09-30 | 2026-11-30,0.0
+gas_poct_runs.csv,operator,text,Login of the user who ran the test (OBR-34),,0.0
+gas_poct_runs.csv,approver,text,"Login of the approver if released manually (OBR-32); blank = auto-released (HL7 shows N/A, or System for aborted/invalid runs)",,70.1
+gas_poct_runs.csv,device_mac,text,Analyser MAC address (OBX-18),,0.0
+gas_poct_runs.csv,clinic_name,text,Clinic serving the community (invented),,0.0
+gas_poct_runs.csv,analysis_datetime_utc,text,Analysis date and time in UTC (OBX-19),,0.0
+gas_poct_runs.csv,message_datetime_utc,text,Message date and time in UTC (MSH-7),,0.0
+gas_poct_runs.csv,regulatory_note,text,Regulatory status comment (NTE),EUA/IVD,0.0
+monthly_counts.csv,region_id,text,Health region identifier (joins to regions.csv),,0.0
+monthly_counts.csv,year_month,text,Year and month (YYYY-MM),,0.0
+monthly_counts.csv,arf_cases,integer,ARF episodes,,0.0
+monthly_counts.csv,arf_recurrent,integer,Recurrent ARF episodes,,0.0
+monthly_counts.csv,arf_cases_indigenous,integer,ARF episodes among Indigenous people,,0.0
+monthly_counts.csv,rate_per_100k_indigenous,decimal,"Indigenous ARF episodes per 100,000 Indigenous population (monthly)",,0.0
+adherence_summary.csv,patient_id,text,Register patient identifier (joins across register tables and gas_participants),,0.0
+adherence_summary.csv,year,integer,Calendar year,,0.0
+adherence_summary.csv,doses_scheduled,integer,Injections scheduled in year,,0.0
+adherence_summary.csv,doses_given,integer,Injections given in year,,0.0
+adherence_summary.csv,adherence_pct,decimal,Per cent of scheduled injections given,,0.0
+adherence_summary.csv,met_80pct_target,text,Received at least 80% of injections,N | Y,0.0
+adherence_summary.csv,delivery_band,text,AIHW BPG delivery band,0% | 1-39% | 40-79% | 80-100%,0.0
