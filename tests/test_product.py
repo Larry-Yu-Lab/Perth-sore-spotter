@@ -74,9 +74,10 @@ def test_no_community_transmission_rate_is_estimated_and_no_factor_claims():
     assert "we make no claim about which factors apply anywhere" in html
     assert "do not report a fitted transmission rate" in html
 def test_unsourced_inputs_are_left_blank_and_bpg_default_is_cited():
-    assert 'id="U" class="inp" type="number"' in html and 'id="tail" class="inp" type="number"' in html
     import re
-    for i in ("U", "tail", "r0", "ra", "rb"): assert not re.search(r'id="%s"[^>]*value=' % i, html), f"{i} must not be prefilled"
+    for pre in ("", "a_", "b_"):
+        for i in ("U", "tail", "r0", "pbpg", "dbpg") if pre else ("U", "tail", "r0"):
+            assert re.search(r'id="%s%s"' % (pre, i), html) and not re.search(r'id="%s%s"[^>]*value=' % (pre, i), html), f"{pre}{i} must exist and not be prefilled"
     assert 'id="bpgd"' in html and 'value="11"' in html
     b = model["refs"]["bpg"]; assert b["default_protection_days"] == 11 and "doi:10.1371/journal.pone.0025308" in b["cites"][0]
 def test_second_test_math_matches_bayes():
