@@ -171,8 +171,8 @@ function q1(){const c=cs.find(x=>x.id==qc.value),src=$("qsrc").value,se=PV.sensi
 function mark(){document.querySelectorAll(".inp[data-req]").forEach(e=>e.classList.toggle("need",e.value===""))}
 function applyEra(){const e=BP[$("era").value];$("pbpg").value=e.share_bpg;$("dbpg").value=e.mean_days_to_bpg}
 function sim(R0s,P){const N=1000,beta=R0s/P.U,Dt=Math.max(P.dbpg+P.tail,0.05),pt=P.pbpg,B=P.bpgd;let S=N-1,Iu=1,It=0,R=0,cum=0,pk=0;const pts=[];
- for(let d=0;d<=730;d++){const I=Iu+It;if(d%7==0)pts.push(I/N);pk=Math.max(pk,I/N);const nw=beta*I/N*S;cum+=nw;
-  const u2s=Iu/P.U,t2r=It/Dt,r2s=R/B;S+=-nw+u2s+r2s;Iu+=(1-pt)*nw-u2s;It+=pt*nw-t2r;R+=t2r-r2s}
+ for(let d=0;d<=730;d++){const I=Iu+It;if(d%7==0)pts.push(I/N);pk=Math.max(pk,I/N);const nw=Math.min(S,beta*I/N*S);cum+=nw;
+  const u2s=Iu*(1-Math.exp(-1/P.U)),t2r=It*(1-Math.exp(-1/Dt)),r2s=R*(1-Math.exp(-1/B));S+=-nw+u2s+r2s;Iu+=(1-pt)*nw-u2s;It+=pt*nw-t2r;R+=t2r-r2s}
  return{pts,peak:pk,end:pts[pts.length-1],cum,reff:beta*(pt*Dt+(1-pt)*P.U)}}
 function q2(){mark();const g=i=>$(i).value===""?null:+$(i).value;
  const KEYS=["r0","U","tail","bpgd","pbpg","dbpg"],gp=(pre,k)=>{const v=$(pre+k).value;return v===""?null:+v};
