@@ -1,0 +1,20 @@
+# Hand-in: Perth Sore Spotter
+
+**Name and one line:** Perth Sore Spotter: a one-page view that shows a health service how Strep A testing, results and treatment are going, what changed when point-of-care testing arrived, and which data to double-check. Built on the synthetic Hack for Hearts dataset.
+
+**Who it is for, and what they would do with it:** a clinic or program manager. They would use the page to see testing volume, positivity and time to treatment by region and community; to spot communities with a long gap in recorded tests and ask why; and to see whether the data can be trusted before reporting it upward.
+
+**Where a person says yes:** the manager reads the page and decides what to follow up. A clinician decides anything about care. Nothing here diagnoses, triages or recommends treatment. Before real-data outputs leave a service, the communities' data owners approve them. Open question for the specialists: who at a service signs off a "quiet period" flag before it goes to a regional team?
+
+**How we used the data**
+- *Trusted:* test dates and methods; the final result (repeat result if present, else the first; lab culture as fallback when point-of-care never gave a valid result); treatment dates; the community start dates for point-of-care testing.
+- *Handled openly, not silently dropped:* 4.7% of point-of-care first runs were invalid, indeterminate or aborted (repeat used); 5.6% of samples had protocol deviations (kept, reported); 506 of 4,899 positives have no treatment record (shown as a count, not as an error, because it may be missing data, a referral or a documented reason); 4 visits where the point-of-care flag disagrees with the community's start date and 8 participant-days with more than one visit row (reported, not removed).
+- *Hidden:* any group with fewer than 5 valid tests.
+- *Threw out:* nothing. We did not rank operators, and we did not rank or colour communities as better or worse.
+- *Would not claim:* that point-of-care testing reduces ARF or RHD (only 49 of 7,702 ARF episodes link to a Strep A visit, and ARF takes years to appear); that the faster treatment is proven to be caused by the test (observational, start dates may not be random); anything about real places or communities; positivity as how common Strep A is.
+
+**Main finding (synthetic data):** treatment within one day of the visit was flat before a community started point-of-care testing and about 47 percentage points higher afterwards (95% interval 43 to 53), compared with communities that had not started yet. Point-of-care and lab culture agreed on 98% of lab-positive and 96% of lab-negative samples.
+
+**Repo:** see the team repo link on the Team tab. Demo: open `docs/index.html` (single file, works offline).
+
+Data: Hack for Hearts synthetic dataset, Interfuze, CC BY-NC 4.0.
