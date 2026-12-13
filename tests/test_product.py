@@ -59,3 +59,37 @@ def test_no_fitted_transmission_rate_is_claimed():
 def test_whatif_uses_data_for_treatment_and_flags_assumptions():
     w = model["whatif"]; assert w["era"]["lab"]["mean_days_to_treatment"] > w["era"]["poct"]["mean_days_to_treatment"]
     assert "Assumptions, not from the data" in w["assumptions"]["note"]
+
+def test_ppv_is_bounded_hidden_when_small_and_not_a_diagnosis():
+    pv = model["ppv"]
+    for cid, r in pv["by_community"].items():
+        assert r["n"] >= K and 0 <= r["ppv_range"][0] <= r["ppv"] <= r["ppv_range"][1] <= 1
+    assert "not a diagnosis" in pv["method"]
+    assert "It is not a diagnosis of anyone" in html
+def test_parameter_sources_are_cited_and_gaps_admitted():
+    r = model["refs"]; assert "doi:10.1371/journal.pcbi.1007838" in r["skin_sores_nt"]["cite"]
+    assert r["skin_sores_nt"]["R0"] == [1.10, 1.60] and 12 < r["skin_sores_nt"]["infectious_days"][0] < 13
+    assert "no published estimate" in r["not_found"]
+def test_no_community_transmission_rate_is_estimated_and_no_factor_claims():
+    assert "we make no claim about which factors apply anywhere" in html
+    assert "do not report a fitted transmission rate" in html
+def test_unsourced_inputs_are_left_blank_and_bpg_default_is_cited():
+    import re
+    for pre in ("", "a_", "b_"):
+        for i in ("U", "r0"):
+            assert re.search(r'id="%s%s"' % (pre, i), html) and not re.search(r'id="%s%s"[^>]*value=' % (pre, i), html), f"{pre}{i} must exist and not be prefilled"
+    assert 'id="bpgd"' in html and 'value="11"' in html
+    b = model["refs"]["bpg"]; assert b["default_protection_days"] == 11 and "doi:10.1371/journal.pone.0025308" in b["cites"][0]
+def test_second_test_math_matches_bayes():
+    se, sp = model["ppv"]["sensitivity"][0], model["ppv"]["specificity"][0]
+    r = model["ppv"]["by_community"]["C001"]; pi = (r["x"]/r["n"] + sp - 1)/(se + sp - 1)
+    ppv1 = se*pi/(se*pi + (1-sp)*(1-pi)); ppv2 = se*se*pi/(se*se*pi + (1-sp)**2*(1-pi))
+    assert abs(ppv1 - r["ppv"]) < 0.002 and ppv2 > ppv1
+
+def test_history_plot_data_is_consistent_and_honest():
+    h = model["history"]
+    for k in ("real", "control"):
+        d = h[k]; assert len(d["obs"]) == len(d["sirs"]) == len(d["weeks"]) == len(d["ci"][0])
+    r = h["real"]; assert r["train_metrics"]["mae_points_sirs"] > r["train_metrics"]["mae_points_flat"] - 0.5, "real data: SIRS should not clearly beat a flat line"
+    c = h["control"]; assert c["train_metrics"]["mae_points_sirs"] < 0.8 * c["train_metrics"]["mae_points_flat"], "positive control: SIRS must clearly beat flat in the fitted weeks"
+    assert "does not predict better than a flat line" in html

@@ -4,6 +4,16 @@ Hack for Hearts 2026 (Perth AI, Curtin). A one-page offline dashboard for a clin
 
 > **Synthetic data only:** Built on the **synthetic** Hack for Hearts dataset (Interfuze, CC BY-NC 4.0). There are no real people, clinics, or communities in this repository, and it is not clinical trial data.
 
+## How we used the data
+- **Trusted:** test dates, methods, final results (repeat result if present, else first; lab culture as fallback for PoCT with no valid result), treatment dates.
+- **Handled openly:** 4.7% of point-of-care first runs invalid/indeterminate/aborted; 5.6% of samples with protocol deviations; positives with no treatment record; a few visits whose point-of-care flag disagrees with the community start date. Reported, not silently dropped.
+- **Cleaned first:** conflicting duplicate visits and duplicate analyser messages removed; contradicted values set to unknown. Raw data kept in `data/`; reasons in `data_clean/CLEANING.md`.
+- **Hidden:** any group with fewer than 5 valid tests.
+- **Silver method:** each positive visit is compared with positive visits in the same calendar quarter at communities that had not started point-of-care yet (or never did), averaged by time since the community's own start; intervals come from resampling whole communities. The pre-start points sit near zero. Limits: observational, start dates may not be random, treatment timing only.
+- **SIRS:** not fitted to the data, because the data hold no dynamics (see the validation panel). The what-if is a labelled illustration with assumptions; we do not report a transmission rate or R0 for any community, and we did not build a figure to put in front of individuals about their own treatment decision.
+- **Ask the model:** (1) a traceable calculation of how likely a positive point-of-care result is a true positive in a chosen community (or its region), and after a second test, from test accuracy against lab culture plus local positivity (not a diagnosis; second-test figure assumes independent errors). (2) A scenario model (S, untreated and BPG-treated infectious, protected): you enter R0 and the untreated infectious period (left blank: no published value found) and compare a baseline with Scenarios A and B, which take every input. It runs monthly over 36 months, with clinic visits taken from the dataset's yearly figures and interpolated to each month. Generic note only on what lowers a SIRS transmission number; no claims about any community. (3) Sources for every input: BPG protection default of 11 days from Broderick et al. 2011 and Neely et al. 2014; R0 reference range from Lydeamore et al. 2020 (not prefilled). Share given BPG and days to BPG come from this dataset.
+- **Not claimed:** that point-of-care testing reduces ARF or RHD (too few linked cases, too early), that the treatment change is proven causal, anything about real communities, any ranking of communities, any advice on treating a person.
+
 **To view the dashboard:** open [`docs/index.html`](docs/index.html) directly in any browser — it is a single self-contained file that works 100% offline with no external network requests.
 
 ## Key Findings (Synthetic Data)
