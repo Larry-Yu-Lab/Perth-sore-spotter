@@ -47,6 +47,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px 8px;b
  <h3>2. Model a transmission rate, and compare scenarios</h3>
  <p class="mute" style="margin:0 0 8px">Baseline boxes outlined in orange are empty because we found no published value to prefill. Fill them to run the model. Boxes with a value show where it comes from.</p>
  <label>Baseline treatment pattern taken from <select id="era"><option value="poct">point-of-care period</option><option value="lab">lab-culture period</option></select></label>
+ <div class="cpyrow"><button type="button" class="cpy" id="svlink">Save these settings in the address bar</button> <button type="button" class="cpy" id="demobtn">Load the demo settings</button> <input id="svout" readonly aria-label="Settings link" placeholder="settings link appears here" style="min-width:260px"> <small id="svmsg"></small></div>
  <div class="tblw"><table><tr><th>Input</th><th>Baseline (counterfactual)</th><th>Scenario A (illustrative values, editable)<br><button type="button" class="cpy" data-to="a_" data-from="">Copy from baseline</button> <button type="button" class="cpy" data-to="a_" data-from="clear">Clear</button></th><th>Scenario B (illustrative values, editable)<br><button type="button" class="cpy" data-to="b_" data-from="">Copy from baseline</button> <button type="button" class="cpy" data-to="b_" data-from="a_">Copy from A</button> <button type="button" class="cpy" data-to="b_" data-from="clear">Clear</button></th></tr>
 <tr><td>R0 (new infections from one untreated case)<small>Published skin-sore range for remote NT communities: 1.1 to 1.6 (see sources). No single default.</small></td><td><input id="r0" class="inp" data-req="1" type="number" min="0.1" max="6" step="0.05"></td><td><input id="a_r0" class="inp" type="number" min="0.1" max="6" step="0.05" placeholder="as baseline"></td><td><input id="b_r0" class="inp" type="number" min="0.1" max="6" step="0.05" placeholder="as baseline"></td></tr>
 <tr><td>Average infectious period if untreated (days)<small>No published untreated value found: please enter.</small></td><td><input id="U" class="inp" data-req="1" type="number" min="1" max="120" step="0.5"></td><td><input id="a_U" class="inp" type="number" min="1" max="120" step="0.5" placeholder="as baseline"></td><td><input id="b_U" class="inp" type="number" min="1" max="120" step="0.5" placeholder="as baseline"></td></tr>
@@ -233,6 +234,15 @@ qc.onchange=q1;$("qsrc").onchange=q1;$("era").onchange=()=>{applyEra();q2()};$("
  K.forEach(k=>{const t=$(to+k);if(!t)return;if(from==="clear")t.value="";else if(k==="dr0")t.value=from===""?"":($(from+k)?$(from+k).value:"");else t.value=$(from+k).value});
  document.querySelectorAll("#ask .inp").forEach(x=>x.dispatchEvent(new Event("input")))});
 applyEra();q1();q2();q3();
+/* save / restore every input in "Ask the model" through the address bar (#s=...), and a preset used in the demo */
+const DEMO={era:"poct",v:{r0:7,a_r0:7,b_r0:5,U:8,a_U:8,b_U:8,tail:.05,a_tail:.05,b_tail:.05,bpgd:35,a_bpgd:35,b_bpgd:35,pbpg:.9,a_pbpg:.99,b_pbpg:.9,qn:.5,a_qn:.5,b_qn:.05,vr:100,a_vr:100,b_vr:100,dbpg:3,a_dbpg:3,b_dbpg:3,i0:100,a_i0:100,b_i0:100,a_dr0:"",b_dr0:""}};
+function getState(){const v={};document.querySelectorAll("#ask .inp").forEach(e=>{if(e.id)v[e.id]=e.value});return{era:$("era").value,fsel:$("fsel").value,v}}
+function setState(st){if(st.era)$("era").value=st.era;if(st.fsel!==undefined)$("fsel").value=st.fsel;for(const k in st.v){const e=$(k);if(e&&k!=="tail"&&!/_tail$/.test(k))e.value=st.v[k]}q2()}
+function stLink(){return location.href.split("#")[0]+"#s="+encodeURIComponent(JSON.stringify(getState()))}
+$("svlink").onclick=()=>{const u=stLink();location.hash=u.split("#")[1];$("svout").value=u;$("svmsg").textContent="Saved in the address bar. Copy the link below to keep these settings.";if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{$("svmsg").textContent="Saved in the address bar and copied."},()=>{})};
+$("demobtn").onclick=()=>{setState(DEMO);$("svmsg").textContent="Demo settings loaded (values we chose for the demo; they are not dataset or published values)."};
+try{const m=location.hash.match(/^#s=(.*)$/);if(m)setState(JSON.parse(decodeURIComponent(m[1])))}catch(e){}
+
 
 const HI=MD.history;
 function hist(){const h=HI[$("hsel").value],n=h.obs.length,W_=900,H=260,L=44,B=28,T_=10,X=i=>L+i/(n-1)*(W_-L-10);
