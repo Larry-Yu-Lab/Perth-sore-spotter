@@ -6,7 +6,7 @@ Question 1 (validation): do the data contain transmission dynamics that a SIRS m
 Question 2 (what-if, NOT fitted): using the real treatment-delay data (lab era vs point-of-care era) how much shorter is the
    expected infectious time per detected case, and what would that mean in a simple SIRS community? Scenario parameters
    that are not in the data are assumptions and are labelled as such."""
-import duckdb, json, math, pathlib, random
+import datetime, duckdb, json, math, pathlib, random
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 rng = np.random.default_rng(11); random.seed(11)
@@ -205,6 +205,14 @@ for name, cond in (("poct", "t.test_type = 'PoCT'"), ("lab", "t.test_type = 'Lab
 vr = con.execute("""select count(*) * 1000.0 / (select sum(population) from communities where in_gas_trial = 'Yes')
     / (date_diff('day', min(visit_date), max(visit_date)) / 365.25) from t""").fetchone()[0]
 bp["visits_per_1000_per_year"] = round(vr, 2)
+# yearly numbers (calendar years, scaled for the part of the year observed) used for monthly interpolation in the page
+_pop = con.execute("select sum(population) from communities where in_gas_trial = 'Yes'").fetchone()[0]
+_mn, _mx = con.execute("select min(visit_date), max(visit_date) from t").fetchone()
+vy = {}
+for yr, nn in con.execute("select year(visit_date), count(*) from t group by 1 order by 1").fetchall():
+    a = max(_mn, datetime.date(yr, 1, 1)); b = min(_mx, datetime.date(yr, 12, 31))
+    vy[str(yr)] = round(nn * 1000.0 / _pop / (((b - a).days + 1) / 365.25), 2)
+bp["visits_by_year"] = vy
 out["bpg_pattern"] = bp
 out["refs"]["bpg"] = {
   "default_protection_days": 11,
