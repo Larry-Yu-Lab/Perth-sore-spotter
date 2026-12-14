@@ -12,12 +12,27 @@ main{max-width:980px;margin:0 auto;padding:16px}h1{font-size:24px;margin:0}h2{fo
 select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
 table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
 .mute{color:var(--mute)}.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:middle}
-.tblw{overflow-x:auto}svg text{fill:var(--mute);font-size:11px}small{color:var(--mute)}
+.tblw{overflow-x:auto}.tabs{display:flex;gap:6px;margin:14px 0 0;border-bottom:2px solid var(--line);flex-wrap:wrap}.tab{font:inherit;font-weight:600;padding:10px 16px;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;background:var(--bg);color:var(--mute);cursor:pointer}.tab[aria-selected=true]{background:var(--card);color:var(--ink);border-color:var(--a);box-shadow:0 2px 0 var(--card);margin-bottom:-2px}.tab small{display:block;font-weight:400}.tab:focus-visible{outline:3px solid var(--b)}.panel[hidden]{display:none}.chip{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;border:1px solid var(--line);margin-right:4px}.chip.fixed{background:#e3f3ec;color:#0f5c4d;border-color:#0f5c4d}.chip.kept{background:#fff4e0;color:#8a4b00;border-color:#b45309}.chip.ok{color:var(--mute)}tr.dim td{background:var(--bg);padding-top:8px}.layer{border-left:5px solid var(--a);background:var(--card);border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0}.layer h2{margin:0 0 4px}.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:14px}.flow span{border:1px solid var(--a);border-radius:8px;padding:4px 10px;background:var(--bg)}.flow i{color:var(--mute);font-style:normal}.layer dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:8px 0 0;font-size:14px}.layer dt{font-weight:700}.layer dd{margin:0}.ok{color:var(--a);font-weight:700}.bad{color:var(--b);font-weight:700}td.l,th.l{text-align:left}svg text{fill:var(--mute);font-size:11px}small{color:var(--mute)}
 </style></head><body><main>
 <h1>Perth Sore Spotter</h1>
 <p class="sub">Strep A testing, positivity and time to treatment. <b>Synthetic data</b>: made up by a script, no real people or places.</p>
 <div class="note" id="top"></div>
-<h2 style="margin-top:16px">At a glance</h2><div class="grid" id="cards"></div>
+<div class="tabs" role="tablist" aria-label="Data layers">
+<button class="tab" role="tab" id="t-bronze" aria-controls="p-bronze" aria-selected="true">Bronze<small>ingest, clean, describe</small></button>
+<button class="tab" role="tab" id="t-silver" aria-controls="p-silver" aria-selected="false" tabindex="-1">Silver<small>test what it means</small></button>
+<button class="tab" role="tab" id="t-gold" aria-controls="p-gold" aria-selected="false" tabindex="-1">Gold<small>our product</small></button></div>
+<section class="panel" id="p-bronze" role="tabpanel" aria-labelledby="t-bronze">
+<div class="layer"><h2>Bronze: land the raw data, clean it, and describe it</h2>
+<p class="mute"><b>Evidence for the product:</b> this tab and Silver show the data behind it is clean and correct. The product for health service managers is the Gold tab.</p>
+<p>Bronze turns the 19 raw CSV tables and the analyser's HL7 messages into one trusted set of tests, and says in plain numbers how much was wrong with the raw data and what was done about it. Nothing is changed in place: <code>data/</code> stays untouched and <code>data_clean/</code> is a rebuilt copy, so every decision can be checked or undone.</p>
+<div class="flow"><span>data/ (raw, untouched)</span><i>→</i><span>clean_data.py: rules R1, R2, V1, V2, F1</span><i>→</i><span>data_clean/ + removed/ + changes.csv</span><i>→</i><span>one row per test, final result</span><i>→</i><span>suppressed aggregates (K = 5)</span></div>
+<dl><dt>Grain</dt><dd>One row per test (11,494), with its visit, community, region and treatment attached. Final result = repeat result if present, else first run, else lab culture.</dd>
+<dt>Cleaning policy</dt><dd>Remove only what cannot be trusted and has no safe answer (conflicting duplicates). Blank a single bad value, not the row. Keep and flag the merely odd. Never guess.</dd>
+<dt>Output</dt><dd>Descriptive metrics only: positivity, time to result, time to treatment. No causal claim at this layer.</dd></dl></div>
+<div class="card" id="bq"><h2>Data quality: raw vs cleaned</h2><div id="bqsum"></div><h3>Checks, raw against cleaned</h3><div class="tblw" id="bqchk"></div>
+<h3>Kept on purpose, and why</h3><div id="dq"></div><h3>Completeness (share of values filled in)</h3><div class="tblw" id="bqcomp"></div><h3>Row counts per table</h3><div class="tblw" id="bqrows"></div>
+<small>Every check runs on the raw and the cleaned files by the same SQL (<code>build_aggregates.py</code>). "Kept" means we report it and leave the data as it is. Full reasons and every changed value: <code>data_clean/CLEANING.md</code>, <code>changes.csv</code>, <code>removed/</code>.</small></div>
+<h2 style="margin-top:16px">At a glance (descriptive)</h2><div class="grid" id="cards"></div>
 <div class="card"><h2>What this says</h2><div id="readout"></div></div>
 <div class="card"><h2>Positivity over time</h2>
  <label>Region <select id="reg"></select></label>
@@ -25,12 +40,30 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px 8px;b
 <div class="card"><h2>Community detail</h2>
  <label>Community (alphabetical) <select id="com"></select></label>
  <div class="tblw" id="ctab"></div><small>Quarterly. "hidden" means fewer than 5 valid tests: too few to show safely or to read anything into. No ranking of communities is made or implied.</small></div>
+</section>
+<section class="panel" id="p-silver" role="tabpanel" aria-labelledby="t-silver" hidden>
+<div class="layer"><h2>Silver: test what the Bronze numbers mean</h2>
+<p class="mute"><b>Evidence for the product:</b> checks that the findings hold up before Gold relies on them.</p>
+<p>Silver takes the cleaned Bronze tests and asks whether anything changed because of point-of-care testing, and whether the data can be trusted to say so. It compares like with like, shows its uncertainty, and flags problems instead of hiding them.</p>
+<div class="flow"><span>Bronze tests</span><i>→</i><span>staggered rollout comparison (same quarter, not-yet-started communities)</span><i>→</i><span>quiet-period flags, PoCT vs lab agreement, device screen</span><i>→</i><span>docs/silver.json</span></div>
+<dl><dt>Method</dt><dd>Event study over time since each community's own start, 95% intervals by resampling whole communities, cross-checked with two-way fixed effects.</dd>
+<dt>Trust checks</dt><dd>Pre-start points should sit near zero; two methods should agree; quiet gaps and outlier devices are flagged.</dd>
+<dt>Limit</dt><dd>Observational: start dates may not be random.</dd></dl></div>
 <div class="card" id="silver"><h2>Did point-of-care testing change time to treatment?</h2>
  <div id="sread"></div>
  <label>Outcome <select id="sout"><option value="treated_within_1_day">Treated within 1 day of the visit</option><option value="treated_at_all">Treated at all</option></select></label>
  <div id="schart"></div>
  <small>Each point compares positive visits at communities that started point-of-care testing with positive visits in the same calendar quarter at communities that had not started yet (or never did). x-axis: 3-month periods before and after a community's own start date; 0 is the first 3 months with the new test. Bars: 95% interval from resampling whole communities. Before the start the points sit near zero, which is what a fair comparison should show.</small>
  <p class="note" style="margin-top:10px"><b>Read with care.</b> This is observational synthetic data, not a trial. It assumes communities not yet started are a fair comparison for those that had; start dates may not be random. It looks at treatment timing only. Whether this reduces ARF or RHD cannot be shown here: ARF cases that link back to a Strep A visit are very few, and ARF takes years to emerge.</p></div>
+<div class="card"><h2>Tests that have gone quiet</h2><div id="quiet"></div></div>
+<div class="card"><h2>Do the two test types agree?</h2><div id="agree"></div></div>
+</section>
+<section class="panel" id="p-gold" role="tabpanel" aria-labelledby="t-gold" hidden>
+<div class="layer"><h2>Gold: the product for health service managers, a model they can question</h2>
+<p>Gold is what we ship: a scenario tool built on the Silver findings. A manager enters their own assumptions, compares a baseline with two scenarios, and sees where every number came from. It also shows when a model is not supported by the data, so it does not claim more than it knows.</p>
+<div class="flow"><span>Silver findings + Bronze rates</span><i>→</i><span>SIRS validation on real vs simulated data</span><i>→</i><span>what-if and Ask the model (scenarios A and B)</span><i>→</i><span>decision support, a person decides</span></div>
+<dl><dt>Honest by design</dt><dd>The data hold no transmission dynamics, so no rate or R0 is fitted or reported. R0 and the infectious period are inputs the user enters, with published ranges shown.</dd>
+<dt>Under the hood</dt><dd>Everything runs in the browser from three embedded JSON files (<code>agg</code>, <code>silver</code>, <code>model</code>). Settings can be saved in the link.</dd></dl></div>
 <div class="card"><h2>Could a transmission (SIRS) model explain this data?</h2><div id="mval"></div></div>
 <div class="card" id="hist"><h2>Predicted vs actual, from the first weeks</h2>
  <label>Series <select id="hsel"><option value="real">Real data (synthetic dataset)</option><option value="control">Simulated from a known SIRS (what a good fit looks like)</option></select></label>
@@ -63,9 +96,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px 8px;b
  <h4 style="margin:14px 0 4px">Model structure</h4><label>Show values for <select id="fsel"><option value="">Baseline</option><option value="a_">Scenario A</option><option value="b_">Scenario B</option></select></label><div id="flow"></div>
  <div id="q2"></div><div id="q2c"></div><div id="q2t"></div>
  <h3>3. Where the numbers come from</h3><div id="q3"></div></div>
-<div class="card"><h2>Tests that have gone quiet</h2><div id="quiet"></div></div>
-<div class="card"><h2>Do the two test types agree?</h2><div id="agree"></div></div>
-<div class="card"><h2>Can we trust it? Data checks</h2><div id="dq"></div></div>
+</section>
 <div class="card"><h2>What this does not show</h2><ul>
 <li>It does not show that point-of-care testing caused faster treatment: the two testing methods are used in different places and times, so groups differ for other reasons. A fair before/after comparison is the next step.</li>
 <li>It does not diagnose, triage or advise on any person's treatment, and it does not rank or score communities.</li>
@@ -262,9 +293,31 @@ function hist(){const h=HI[$("hsel").value],n=h.obs.length,W_=900,H=260,L=44,B=2
  $("hread").innerHTML=$("hsel").value=="real"?`<p>On the real data the SIRS model <b>does not predict better than a flat line</b>: its error is ${wk(tm.mae_points_sirs)} points on the weeks it was fitted to, against ${wk(tm.mae_points_flat)} for the flat line, and ${wk(m.mae_points_sirs)} against ${wk(m.mae_points_flat)} on weeks it hadn't seen. The weekly dots bounce around ${(h.flat*100).toFixed(0)}% by about as much as chance alone allows, from the first week onward. There is no initial spread in these data for a model to capture, so we do not use a fitted model to predict infections.</p>`
   :`<p>For comparison, here is the same method on data we <b>simulated from a SIRS model with a known early outbreak</b>. The fitted model follows the early rise and fall (error ${wk(tm.mae_points_sirs)} points on the fitted weeks versus ${wk(tm.mae_points_flat)} for a flat line). After the outbreak settles the two are about equal, which is why forecasting far ahead is the weaker test. This shows the method can find a spread when one exists. Real data from a service could be checked the same way.</p>`}
 $("hsel").onchange=hist;hist();
-$("dq").innerHTML=`<ul><li><b>Repeats and invalids:</b> ${inv[1]} point-of-care first runs were invalid, indeterminate or aborted. We use the repeat result; ${dq.unresolved} tests had no usable result even after the repeat and lab fallback.</li>
-<li><b>Sample handling:</b> ${dq.protocol_deviation[0]} of ${dq.protocol_deviation[1]} tests (${(dq.protocol_deviation[0]/dq.protocol_deviation[1]*100).toFixed(1)}%) were not collected according to protocol. They are kept in the counts, flagged here.</li>
-<li><b>Treatment records:</b> ${dq.pos_untreated[0]} of ${dq.pos_untreated[1]} positive tests have no treatment recorded. Descriptive only: it may be missing data, referral or a documented reason.</li>
-<li><b>Inconsistencies:</b> ${dq.visits_poct_flag_mismatch} visits where the point-of-care availability flag disagrees with the community's start date, kept and reported (they fit a device outage: three of them were tested by lab culture instead).</li>
-<li><b>Cleaned before counting:</b> ${dq.cleaning.removed_visits} visit records removed (same person, same day, conflicting details, so neither could be trusted), with their tests and treatment; ${dq.cleaning.removed_hl7_duplicates} duplicate analyser messages dropped; ${dq.cleaning.blanked_skin_sores} "no skin sores" answers that contradicted an impetigo diagnosis set to unknown. Raw data is unchanged; every change and its reason is in data_clean/CLEANING.md.</li></ul>`;
+$("dq").innerHTML=`<ul><li><b>Invalid first runs (${inv[1]} of ${inv[2]} point-of-care runs):</b> the repeat result is used; ${dq.unresolved} tests have no usable result even after the repeat and the lab fallback.</li>
+<li><b>Samples not collected to protocol (${dq.protocol_deviation[0]} of ${dq.protocol_deviation[1]}, ${(dq.protocol_deviation[0]/dq.protocol_deviation[1]*100).toFixed(1)}%):</b> kept in the counts and flagged.</li>
+<li><b>Positive tests with no treatment recorded (${dq.pos_untreated[0]} of ${dq.pos_untreated[1]}):</b> descriptive only; it may be missing data, referral or a documented reason.</li>
+<li><b>PoCT flag disagrees with the community start date (${dq.visits_poct_flag_mismatch} visits):</b> kept and reported; they fit a device outage (three were tested by lab culture instead).</li>
+<li><b>ARF onset before age 3 (77 episodes):</b> implausible but not provably wrong; flagged, not removed.</li></ul>`;
+
+// ---- Bronze data quality ----
+const Q_=D.quality,N=n=>n.toLocaleString("en-AU");
+(function(){const ck=Q_.checks,fixed=ck.filter(c=>c.raw>0&&c.clean===0),kept=ck.filter(c=>c.clean>0),rm=Q_.tables.reduce((a,t)=>a+(t[1]-t[2]),0);
+ const tile=(t,v,s)=>`<div class="card"><small>${t}</small><div class="big">${v}</div><small>${s}</small></div>`;
+ const vis=Q_.tables.find(t=>t[0]=="gas_visits"),visRm=vis[1]-vis[2],h7dup=dq.cleaning.removed_hl7_duplicates,h7casc=Q_.hl7[0]-Q_.hl7[1]-h7dup;
+ $("bqsum").innerHTML=`<div class="grid">`+tile("Tests with no usable final result",N(dq.unresolved),"of "+N(Q_.usable_tests[1])+" tests; repeat result, then lab culture, fill the gaps")+
+  tile("Checks fixed by cleaning",fixed.length+" of "+ck.length,"raw violations now 0")+tile("Checks kept and reported",kept.length,"odd but not provably wrong: flagged, not hidden")+
+  tile("Visit records removed",N(visRm),"conflicting same-day pairs; cascades to "+N(rm)+" rows across tables, each with a reason in removed/")+
+  tile("HL7 messages",N(Q_.hl7[0])+" → "+N(Q_.hl7[1]),N(h7dup)+" resends"+(h7casc>0?" + "+N(h7casc)+" from removed visits":"")+"; now one per analyser run ("+N(Q_.hl7[2])+")")+`</div>`;
+ const WHY={poct_flag:"fits a device outage",first_invalid:"repeat result is used",protocol:"flagged, still counted",arf_u3:"implausible, not provably wrong"};
+ const st=c=>c.raw>0&&c.clean===0?["fixed","fixed by "+c.rule]:c.clean>0?["kept",WHY[c.id]||"flagged ("+c.rule+")"]:["ok","clean in the raw data"];
+ const dims=[...new Set(ck.map(c=>c.dimension))];
+ $("bqchk").innerHTML=`<table><tr><th class="l">Check</th><th>Raw</th><th>Cleaned</th><th class="l">Outcome</th></tr>`+dims.map(d=>{const g=ck.filter(c=>c.dimension==d),nf=g.filter(c=>c.raw>0&&c.clean===0).length;
+  return `<tr class="dim"><td class="l" colspan="4"><b>${d}</b> <small>${g.length} checks${nf?`, ${nf} fixed`:""}</small></td></tr>`+g.map(c=>{const[k,t]=st(c);return `<tr><td class="l">${c.what}</td><td>${N(c.raw)}</td><td class="${c.clean===0?"ok":"bad"}">${N(c.clean)}</td><td class="l"><span class="chip ${k}">${k=="ok"?"clean":k}</span> ${t}</td></tr>`}).join("")}).join("")+`</table>`;
+ $("bqcomp").innerHTML=`<table><tr><th class="l">Field</th><th>Raw</th><th>Cleaned</th></tr>`+Q_.completeness.map(c=>`<tr><td class="l">${c.field}</td><td>${c.raw}%</td><td>${c.clean}%${c.clean<c.raw?` <small>(${(c.raw-c.clean).toFixed(1)} pts set to unknown on purpose)</small>`:""}</td></tr>`).join("")+`</table>`;
+ $("bqrows").innerHTML=`<table><tr><th class="l">Table</th><th>Raw rows</th><th>Cleaned rows</th><th>Removed</th></tr>`+Q_.tables.filter(t=>t[1]!==t[2]).map(t=>`<tr><td class="l">${t[0]}</td><td>${N(t[1])}</td><td>${N(t[2])}</td><td>${N(t[1]-t[2])}</td></tr>`).join("")+`<tr><td class="l" colspan="4"><small>${Q_.tables.length-Q_.tables.filter(t=>t[1]!==t[2]).length} other tables are identical to raw.</small></td></tr></table>`})();
+// ---- Layer tabs ----
+(function(){const ids=["bronze","silver","gold"];
+ function show(id){ids.forEach(i=>{const on=i===id;$("p-"+i).hidden=!on;$("t-"+i).setAttribute("aria-selected",on);$("t-"+i).tabIndex=on?0:-1})}
+ ids.forEach((i,k)=>{$("t-"+i).onclick=()=>show(i);$("t-"+i).onkeydown=e=>{const d=e.key=="ArrowRight"?1:e.key=="ArrowLeft"?-1:0;if(d){const n=ids[(k+d+3)%3];show(n);$("t-"+n).focus()}}});
+ const h=location.hash.replace("#","");show(ids.includes(h)?h:h.startsWith("s=")?"gold":"bronze")})();
 </script></main></body></html>

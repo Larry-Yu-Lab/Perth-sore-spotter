@@ -76,6 +76,46 @@ agg = {
                  "blanked_skin_sores": sum(1 for l in open(DATA / "changes.csv") if "skin_sores_present" in l)},
   },
 }
+
+# ---- Data quality of the Bronze layer: the same checks on the raw files and on the cleaned files ----
+RAW = ROOT / "data"
+for f in RAW.glob("*.csv"):
+    con.execute(f"create table raw_{f.stem} as select * from read_csv_auto('{f}', sample_size=-1)")
+def one(sql): return con.execute(sql).fetchone()[0]
+def both(sql):
+    """Run a count with {p} = '' for cleaned tables and 'raw_' for raw ones: returns [raw, clean]."""
+    return [one(sql.replace("{p}", "raw_")), one(sql.replace("{p}", ""))]
+CHECKS = [  # (id, dimension, what is counted, rule that fixes it, sql)
+ ("dup_visit", "Uniqueness", "Visit records sharing person and date (conflicting)", "R2", "select count(*) from (select 1 from {p}gas_visits group by participant_id, visit_date having count(*)>1)"),
+ ("dup_visit_id", "Uniqueness", "Repeated visit_id", "none", "select count(*)-count(distinct visit_id) from {p}gas_visits"),
+ ("dup_test_id", "Uniqueness", "Repeated test_id", "none", "select count(*)-count(distinct test_id) from {p}gas_tests"),
+ ("orph_test", "Referential integrity", "Tests whose visit does not exist", "R2 cascade", "select count(*) from {p}gas_tests where visit_id not in (select visit_id from {p}gas_visits)"),
+ ("orph_treat", "Referential integrity", "Treatment rows whose visit does not exist", "R2 cascade", "select count(*) from {p}gas_treatment where visit_id not in (select visit_id from {p}gas_visits)"),
+ ("orph_run", "Referential integrity", "Analyser runs whose test does not exist", "R2 cascade", "select count(*) from {p}gas_poct_runs where test_id not in (select test_id from {p}gas_tests)"),
+ ("orph_visit", "Referential integrity", "Visits whose community does not exist", "none", "select count(*) from {p}gas_visits where community_id not in (select community_id from {p}communities)"),
+ ("contra_sores", "Consistency", "Impetigo diagnosed but skin sores = No", "V1", "select count(*) from {p}gas_visits where diagnosis ilike '%impetigo%' and skin_sores_present='No'"),
+ ("contra_ind", "Consistency", "'Prefer not to say' with an Indigenous status assigned", "V2", "select count(*) from {p}patients where indigenous_status_detail ilike 'Prefer not to say%' and indigenous_status is not null and indigenous_status<>''"),
+ ("poct_flag", "Consistency", "Visits whose PoCT flag disagrees with the community start date", "kept", "select count(*) from {p}gas_visits v join {p}communities c using(community_id) where (v.poct_available='Yes') <> (c.poct_start_date is not null and v.visit_date>=c.poct_start_date)"),
+ ("neg_days", "Validity", "Treatment before the visit (negative days)", "none", "select count(*) from {p}gas_treatment where try_cast(days_to_treatment as double) < 0"),
+ ("neg_tat", "Validity", "Negative result turnaround", "none", "select count(*) from {p}gas_tests where try_cast(result_turnaround_hours as double) < 0"),
+ ("arf_u3", "Validity", "ARF onset before age 3 (implausible)", "F1", "select count(*) from {p}arf_episodes where try_cast(age_at_onset as double) < 3"),
+ ("first_invalid", "Validity", "PoCT first runs invalid, indeterminate or aborted (repeat used)", "kept", "select count(*) from {p}gas_tests where result_1 in ('Assay Invalid. Repeat Assay.','Error Assay Aborted.','Strep A Indeterminate. Repeat Assay.')"),
+ ("protocol", "Validity", "Samples not collected to protocol", "kept", "select count(*) from {p}gas_tests where collected_according_to_protocol='No'"),
+]
+tables = sorted(f.stem for f in DATA.glob("*.csv") if f.stem != "changes")
+agg["quality"] = {
+  "tables": [[t, one(f"select count(*) from raw_{t}"), one(f"select count(*) from {t}")] for t in tables],
+  "checks": [{"id": c[0], "dimension": c[1], "what": c[2], "rule": c[3], "raw": both(c[4])[0], "clean": both(c[4])[1]} for c in CHECKS],
+  "completeness": [  # share of non-blank values, raw vs clean
+    {"field": f, "raw": both(f"select round(100.0*count(*) filter (where {col} is not null and cast({col} as varchar)<>'')/count(*),1) from {{p}}{t}")[0],
+     "clean": both(f"select round(100.0*count(*) filter (where {col} is not null and cast({col} as varchar)<>'')/count(*),1) from {{p}}{t}")[1]}
+    for f, t, col in [("tests.result_1", "gas_tests", "result_1"), ("tests.sample_collection_date", "gas_tests", "sample_collection_date"),
+                      ("tests.result_turnaround_hours", "gas_tests", "result_turnaround_hours"), ("visits.skin_sores_present", "gas_visits", "skin_sores_present"),
+                      ("visits.diagnosis", "gas_visits", "diagnosis"), ("patients.indigenous_status", "patients", "indigenous_status"),
+                      ("treatment.days_to_treatment (blank unless treated)", "gas_treatment", "days_to_treatment")]],
+  "hl7": [sum(1 for l in open(RAW / "gas_poct_hl7_messages.txt") if l.startswith("MSH")), sum(1 for l in open(DATA / "gas_poct_hl7_messages.txt") if l.startswith("MSH")), one("select count(*) from gas_poct_runs")],
+  "usable_tests": [one("select count(*) from t where res<>'none'"), one("select count(*) from t")],
+}
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs" / "agg.json").write_text(json.dumps(agg, separators=(",", ":"), default=str))
 print("wrote docs/agg.json", (ROOT / "docs" / "agg.json").stat().st_size, "bytes")

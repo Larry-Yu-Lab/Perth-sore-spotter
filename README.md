@@ -47,8 +47,8 @@ pip install -r requirements.txt
 python scripts/clean_data.py        # optional: rebuild data_clean/ from raw data/
 python scripts/build_silver.py      # -> docs/silver.json
 python scripts/build_model.py       # -> docs/model.json
-python scripts/build_aggregates.py  # -> docs/agg.json + docs/index.html
-pytest -q                           # 14 automated checks on shipped outputs and guardrails
+python scripts/build_aggregates.py  # -> docs/agg.json + docs/index.html (reads raw data/ for the Bronze raw-vs-cleaned checks, and data_clean/)
+pytest -q                           # automated checks on shipped outputs and guardrails
 ```
 
 ## Repository Structure

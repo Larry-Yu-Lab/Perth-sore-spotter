@@ -93,3 +93,27 @@ def test_history_plot_data_is_consistent_and_honest():
     r = h["real"]; assert r["train_metrics"]["mae_points_sirs"] > r["train_metrics"]["mae_points_flat"] - 0.5, "real data: SIRS should not clearly beat a flat line"
     c = h["control"]; assert c["train_metrics"]["mae_points_sirs"] < 0.8 * c["train_metrics"]["mae_points_flat"], "positive control: SIRS must clearly beat flat in the fitted weeks"
     assert "does not predict better than a flat line" in html
+
+# ---- layer tabs and Bronze data quality ----
+Q = agg["quality"]
+def test_three_layer_tabs_exist_and_gold_is_the_product():
+    for layer in ("bronze", "silver", "gold"):
+        assert f'id="t-{layer}"' in html and f'id="p-{layer}"' in html
+    assert "product for health service managers" in html
+def test_quality_fixed_rules_leave_no_violations_and_kept_rules_are_not_fixed():
+    by = {c["id"]: c for c in Q["checks"]}
+    for cid in ("dup_visit", "contra_sores", "contra_ind"):
+        assert by[cid]["raw"] > 0 and by[cid]["clean"] == 0, cid
+    for cid in ("poct_flag", "first_invalid", "protocol", "arf_u3"):
+        assert by[cid]["rule"] in ("kept", "F1") and by[cid]["clean"] == by[cid]["raw"] > 0, cid
+    assert all(c["clean"] <= c["raw"] for c in Q["checks"])
+def test_quality_numbers_match_the_cleaning_log():
+    log = (ROOT / "data_clean" / "CLEANING.md").read_text()
+    by = {c["id"]: c for c in Q["checks"]}
+    assert by["contra_sores"]["raw"] == agg["dq"]["cleaning"]["blanked_skin_sores"] and f"{by['contra_sores']['raw']}" in log
+    assert by["dup_visit"]["raw"] * 2 == agg["dq"]["cleaning"]["removed_visits"]
+    assert by["arf_u3"]["raw"] == 77 and "77" in log
+    assert Q["hl7"][0] - Q["hl7"][1] >= agg["dq"]["cleaning"]["removed_hl7_duplicates"]
+def test_quality_panel_does_not_overstate_removed_rows():
+    assert "Visit records removed" in html and "cascades to" in html
+    assert 'id="dq"' in html and html.count('id="dq"') == 1
